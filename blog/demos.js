@@ -1,8 +1,10 @@
 const cash=n=>'$'+n.toLocaleString('en-US');
 if($('#grad')){
+const tiles=$('.squares');
+tiles.innerHTML=series(10,()=>'<b></b>');
 function graduation(){
   const n=+$('#grad').value;put('#gradnum',n+' of 10');put('#kept',cash((10-n)*5000));put('#moved',cash(n*5000));
-  $('.squares').innerHTML=series(10,i=>'<b class="'+(i>=10-n?'moved':'')+'"></b>');
+  Array.from(tiles.children).forEach((tile,i)=>tile.classList.toggle('moved',i>=10-n));
 }
 $('#grad').oninput=graduation;graduation();
 }
@@ -37,5 +39,8 @@ const roasts=[
  'The handoff doc was excellent, Donal. Now give the rest of us a chance to use it.',
  'Your ticket has been reassigned to someone who isn’t wearing flip-flops. Enjoy the holiday.'
 ];
-let roast=0;put('#roast',roasts[0]);$('#again').onclick=()=>put('#roast',roasts[roast=(roast+1)%roasts.length]);
+let roast=0;put('#roast',roasts[0]);$('#again').onclick=()=>{
+  put('#roast',roasts[roast=(roast+1)%roasts.length]);
+  playOnce($('#roast'),'roast-in');
+};
 }

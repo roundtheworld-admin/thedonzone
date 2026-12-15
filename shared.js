@@ -64,3 +64,150 @@ if($('.peaks'))$('.peaks').innerHTML=svg('<linearGradient id="plum" x1="0" y1="0
     const h=56+14*Math.sin(i*.42)+19*Math.cos(i*.22)+15*Math.sin(i*2.5)+152*Math.exp(-Math.pow((i-40)/4,2))+48*Math.exp(-Math.pow((i-14)/5,2));
     return '<rect x="'+(i*9-5)+'" y="'+(250-h)+'" width="6.5" height="'+(h+5)+'" rx="3.25" fill="'+(i===40?'white':'url(#bars)')+'"/>';
   }));
+
+// Draw the motion on the glass. The product photos themselves stay still.
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+const animatedItems=new Map();
+const inFrame='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    const item=animatedItems.get(entry.target);
+    if(!item)continue;
+    if(entry.isIntersecting){
+      if(item.fresh&&!motionPreference.matches){item.start();item.fresh=false}
+    }else item.stop?.();
+  }
+},{threshold:.16}) : null;
+function onView(el,start,stop){
+  animatedItems.set(el,{start,stop,fresh:true});
+  if(inFrame)inFrame.observe(el);
+  else if(!motionPreference.matches)start();
+}
+motionPreference.addEventListener('change',()=>{
+  animatedItems.forEach(item=>item.stop?.());
+});
+function playOnce(el,className){
+  if(motionPreference.matches)return;
+  if(el.classList.contains(className)){
+    el.classList.remove(className);
+    void el.offsetWidth;
+  }
+  el.classList.add(className);
+}
+function installDisplay(container,beach=false){
+  const uid=beach?'holiday':'desk';
+  const mount=document.createElement('span');
+  mount.className='display-fx '+(beach?'holiday':'desk');
+  mount.setAttribute('aria-hidden','true');
+  const glass='M125 301 Q128 207 156 132 Q166 106 193 100 Q264 81 368 85 Q424 83 416 131 L392 307 Q388 342 356 342 Q250 348 155 335 Q125 332 125 301Z';
+  const eye='<path d="M-9 -16H9V16H-9Z"/>';
+  const shades='<path d="M-86 -19H86V-9H77V8H69V18H29V10H20V-2H12V-9H-12V-2H-20V10H-29V18H-69V8H-77V-9H-86Z"/><path fill="#0c1434" d="M-68 -10H-27V2H-35V10H-61V2H-68ZM27 -10H68V2H61V10H35V2H27Z"/><path fill="#faffff" d="M-56 -8h7v6h-7zm-6 6h7v6h-7zm105-6h7v6h-7zm-6 6h7v6h-7z"/>';
+  const transform=beach?'translate(367 188) scale(.68) translate(-258 -215)':'';
+  mount.innerHTML='<svg viewBox="'+(beach?'0 0 768 512':'0 0 627 627')+'" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" fill="none">'+
+    '<defs><clipPath id="'+uid+'Glass"><path d="'+glass+'"/></clipPath>'+
+    '<radialGradient id="'+uid+'Shade"><stop class="glassTone" offset="0%"/><stop class="glassTone" offset="69%"/><stop class="glassTone" offset="100%" stop-opacity="0"/></radialGradient>'+
+    '<linearGradient id="'+uid+'Beam" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity="0"/><stop offset=".92" stop-color="currentColor" stop-opacity=".14"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>'+
+    '<pattern id="'+uid+'Lattice" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 1h3" stroke="#000" stroke-opacity=".15" stroke-width=".8"/></pattern></defs>'+
+    '<g transform="'+transform+'"><g clip-path="url(#'+uid+'Glass)">'+
+    '<ellipse class="cursorShade" cx="283" cy="252" rx="48" ry="18" fill="url(#'+uid+'Shade)"/>'+
+    '<g class="expression"><ellipse cx="258" cy="216" rx="123" ry="112" fill="url(#'+uid+'Shade)"/>'+
+    '<g transform="translate(260 214) skewX(-7)"><g class="pixelFace" fill="currentColor">'+
+    '<g class="look"><g class="gaze"><g transform="translate(-42 -19)">'+eye+'</g><g transform="translate(42 -19)">'+eye+'</g></g></g>'+
+    '<g class="specs" transform="translate(0 -18)">'+shades+'</g>'+
+    '<path d="M-40 15h11v10h10v8h38v-8h10V15h11v16H29v9H19v5h-38v-5h-10v-9h-11Z"/>'+
+    '</g></g><ellipse cx="258" cy="216" rx="106" ry="86" fill="url(#'+uid+'Lattice)"/></g>'+
+    '<g class="sweep"><rect x="110" y="20" width="320" height="62" fill="url(#'+uid+'Beam)"/><path d="M110 80Q260 74 430 80" stroke="currentColor" stroke-opacity=".3" stroke-width="1.5"/></g>'+
+    '</g></g></svg>';
+  container.append(mount);
+  const trigger=container.closest('a')||container;
+  const face=mount.querySelector('.gaze');
+  let idle,raf;
+  const stop=()=>{
+    clearTimeout(idle);
+    cancelAnimationFrame(raf);
+    mount.classList.remove('boot','awake','react');
+    face.style.removeProperty('transform');
+  };
+  function greet(linger){
+    if(motionPreference.matches)return;
+    clearTimeout(idle);
+    playOnce(mount,'react');
+    mount.classList.add('awake');
+    if(!linger)idle=setTimeout(()=>mount.classList.remove('awake'),2100);
+  }
+  onView(container,()=>{
+    playOnce(mount,'boot');
+    idle=setTimeout(()=>greet(false),beach?700:1150);
+  },stop);
+  trigger.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')greet(true)});
+  trigger.addEventListener('focus',()=>{if(trigger.matches(':focus-visible'))greet(true)});
+  function leave(){
+    clearTimeout(idle);
+    idle=setTimeout(()=>mount.classList.remove('awake'),250);
+    face.style.removeProperty('transform');
+  }
+  trigger.addEventListener('pointerleave',event=>{if(event.pointerType==='mouse')leave()});
+  trigger.addEventListener('blur',leave);
+  if(!beach){
+    trigger.addEventListener('pointermove',event=>{
+      if(motionPreference.matches||event.pointerType!=='mouse'||!mount.classList.contains('awake'))return;
+      cancelAnimationFrame(raf);
+      raf=requestAnimationFrame(()=>{
+        const box=container.getBoundingClientRect();
+        const x=((event.clientX-box.left)/box.width-.42)*23;
+        const y=((event.clientY-box.top)/box.height-.33)*12;
+        face.style.transform='translate('+x+'px,'+y+'px)';
+      });
+    });
+    trigger.addEventListener('click',()=>greet(trigger.matches(':hover')&&matchMedia('(hover:hover)').matches));
+  }
+  mode.addEventListener('click',()=>{
+    if(container.getBoundingClientRect().bottom>0)greet(false);
+  });
+}
+if($('.machine'))installDisplay($('.machine'));
+all('.cover img[src$="vacation.jpg"]').forEach(img=>{
+  const container=img.parentElement;
+  container.classList.add('vacation-photo');
+  installDisplay(container,true);
+  // Follow the image's object-fit crop at each responsive breakpoint.
+  function fit(){
+    const w=container.clientWidth,h=container.clientHeight;
+    const scale=Math.max(w/768,h/512);
+    const layer=container.querySelector('.holiday');
+    layer.style.width=(768*scale)+'px';
+    layer.style.height=(512*scale)+'px';
+    layer.style.left=(w-768*scale)/2+'px';
+    layer.style.top=(h-512*scale)*(container.closest('.post')?.32:.5)+'px';
+  }
+  fit();
+  if('ResizeObserver' in window)new ResizeObserver(fit).observe(container);
+  else window.addEventListener('resize',fit);
+});
+
+// Each illustration plays once on entry. Pointer and keyboard users can replay it.
+all('.graphic').forEach(el=>{
+  if(el.classList.contains('branching')){
+    const lines=Array.from(el.querySelectorAll('path'));
+    for(const [i,line] of lines.entries()){
+      if(i%3!==1)continue;
+      const highlight=line.cloneNode();
+      highlight.setAttribute('pathLength','1000');
+      highlight.setAttribute('stroke','#fff');
+      highlight.setAttribute('stroke-width','3.2');
+      highlight.setAttribute('stroke-linecap','round');
+      highlight.classList.add('signalTrace');
+      highlight.style.setProperty('--delay',Math.abs(14-i)*22+'ms');
+      line.parentNode.append(highlight);
+    }
+  }else{
+    el.querySelectorAll('rect[rx]').forEach((bar,i)=>{
+      bar.style.setProperty('--delay',i*10+'ms');
+    });
+  }
+  const run=()=>playOnce(el,'draw');
+  onView(el,run,()=>el.classList.remove('draw'));
+  const target=el.closest('a')||el;
+  target.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')run()});
+  target.addEventListener('focus',run);
+});
+
