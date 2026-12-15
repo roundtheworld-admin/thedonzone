@@ -1,4 +1,4 @@
-Title: My morning briefing is a podcast of one
+Title: We should totally start a podcast
 Category: AI experiments
 Summary: Every weekday at half six, a voice in the bedroom tells me the shape of the day. The rules about what it leaves out are the whole product.
 Date: 2026-12-14
