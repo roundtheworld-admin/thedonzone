@@ -1,47 +1,55 @@
-Title: The newspaper my AI prints for my family
+Title: Extra extra, read all about it.
 Category: AI experiments
-Summary: Once a month my AI assistant runs a newsroom, files the family news by desk, and a real broadsheet arrives in the post. The rules about what never gets printed are the whole editorial policy.
+Summary: I wanted a keepsake from the first month of my child’s life. So I put Muse, Gemini and Claude to work on the San Francisco Donicle, our family newspaper in English and Turkish.
 Date: 2026-12-14
 Order: 6
 
-This afternoon a newspaper arrived at our flat. Twenty-four pages, broadsheet size, real ink on real paper. It is called the San Francisco Donicle, it covers one month of one family's life, and its entire newsroom is my AI assistant, Charles.
+For the last two years I have been subscribed to the San Francisco Chronicle. I was fatigued by the never ending nature of American news, but I still wanted to keep informed, and the physical newspaper turned out to be the answer. It arrives, you read it, it ends.
 
-I ordered one copy. Three arrived. Even the print run has a sense of humour.
+Every Sunday the big paper would land and I would read it in my armchair in the bay window, looking over my domain. I would read about the people who had died and the amazing things they had done in their lives. It was a great way to connect with a new city. And the physical paper had a second life as a memento of our time here: the baseball game we went to, to see the Giants lose, again, the parade in Chinatown, the lists of the best restaurants to try.
 
-## Why a newspaper
+I loved that experience. But with a new baby and a small apartment, the editions pile up. So in the middle of a temporary break in the deliveries, when I still wanted something to remember the first month of my child's life by, I endeavoured to create my own.
 
-Family news used to travel the way it travels in most families: a scatter of messages, photos buried in group chats, the good stories told twice and the small ones lost entirely. Nobody was keeping the record, and the record is exactly the bit you want in ten years.
+## Building the newsroom
 
-A newspaper solves that in a way an app never would. It has a deadline, so the month actually gets written up. It has pages, so somebody has to decide what mattered. And it is physical, so it sits on a table and gets read by people who would never open a shared album link.
+I positioned Muse to run like a newsroom, with different departments for different topics, sports, weather and the rest, and me acting as the editor. Muse could pull from topics I had been asking about that month, baby delivery logistics at the start of it, and I fed it a few bits of information about the rough outline of what had happened. It produced a pretty good outline.
 
-So I gave Charles a newsroom. Once a month he gathers the month's material, the photos, the outings, the small domestic headlines, and lays it out as a proper paper: front page, sections, captions, charts, even a crossword. Then it goes to a printer and comes back through the letterbox.
+Originally I had positioned it as a periodical to send back to family at home digitally. Then I asked whether there was a way to print a physical newspaper, and Muse found PrintNewspaper, a company based in France that could print a full paper and deliver it to me.
 
-## How the newsroom works
+## Getting the family in
 
-The structure is deliberately old-fashioned, because the structure is what makes it good. Stories are filed by desk, the way a real paper divides the world, and each desk has a brief: what it covers, what tone it writes in, what it never touches.
+A family paper is no good if it only covers the people in the flat. I could forward family WhatsApp messages to Muse, so news from my family abroad could be added, keeping the context of everyone together in one place.
 
-The body copy is straight broadsheet, no winking. The playfulness lives where it lives in real newspapers, in the headlines, the decks and the photo captions. That one rule does more for the feel of the thing than any amount of clever prompting.
+Photos were trickier. Muse had no access to them, and we took an awful lot that month. So I drafted Gemini in as my photo desk. It created a shortlist of photos from the month, which I could then send on to the newsdesk. I found Gemini's writing style a little bit better, so I also had it do a pass on the articles.
 
-The photographs are all real. That sounds obvious until you remember what AI is usually asked to do with pictures. The Donicle never generates an illustration of our life. If there is no photo of something, it does not get pictured. A family archive with invented images in it is worse than no archive at all.
+Finally, as an insurance policy to make sure the formatting was optimised, I ran it through Claude, which reframed a few pictures and sorted out the layout. Then I took a pass myself, rewriting the articles and cutting the ones that had been written at too much length based on no context. And we were ready to go.
 
 ## The editorial policy
 
-Every newspaper has one, ours is just written down where Charles can follow it.
+Every newspaper has one, ours is just written down where the newsroom can follow it.
 
 No finances, anywhere, ever. A family paper is not a bank statement, and some numbers are nobody's business but ours.
 
-Some sections are for the family only and never travel further. The paper knows the difference between what is news and what is private, because I taught it the difference the slow way, correction by correction.
+The photographs are all real. That sounds obvious until you remember what AI is usually asked to do with pictures. The Donicle never generates an illustration of our life. If there is no photo of something, it does not get pictured. A family archive with invented images in it is worse than no archive at all.
 
-And the sports desk has the strangest rule of all: it is the one place race results are allowed to appear. Everywhere else in my life Charles is under standing orders never to spoil a result for me. In print, a month later, they are history, and history is allowed.
+And the sports desk has the strangest rule of all: it is the one place results are allowed to appear. Everywhere else in my life my assistants are under standing orders never to spoil a result for me. In print, a month later, they are history, and history is allowed.
 
 ## The Turkish edition
 
-This month the paper gained a second edition. Part of the family reads Turkish, so Charles produced a full Turkish version of the November issue: every page translated, captions and all, laid out as the same broadsheet. The crossword clues are translated too. The answers stay in English, which the page admits to, because some things even a newsroom of one cannot fix.
+An unexpected bonus: the paper gained a second edition. Part of the family reads Turkish, and translating the whole thing took no time at all, so a full Turkish version of the November issue was produced: every page translated, captions and all, laid out as the same broadsheet. The crossword clues are translated too. The answers stay in English, which the page admits to, because some things even a newsroom cannot fix.
 
-That is the moment the experiment stopped feeling like a novelty to me. A thing I built for fun quietly became the way two halves of a family, in two languages, read the same month.
+That is the moment the experiment stopped feeling like a novelty to me. A thing built for fun quietly became the way two halves of a family, in two languages, read the same month.
 
-## What I learned
+## Extra copies
 
-Generating a newspaper is easy. Any AI can fill twenty-four pages. The work, as with everything I have built with Charles, is in the accumulated judgment: what gets covered, what gets left out, what tone each desk writes in, which photographs are real and which stories are nobody else's business.
+Muse itself uploaded the paper and ordered the print. I noodled on some final touches: the sports scores it would be nice to remember, like Ireland beating South Africa, or the Valkyries winning the WNBA around when she was born.
 
-The technology made it possible. The editorial policy made it worth printing. And somewhere in a drawer there are now two spare copies of the November issue, which feels exactly right for a family newspaper. Every good paper has back issues.
+It turned out great. I ordered one copy and they actually sent three, so I can send two on to family to keep. And I plan to get the front page framed: the first month of my child's life, in broadsheet, on the wall. The Chronicle never stood a chance.
+
+## Credits
+
+- **Muse (Charles)**: the newsroom, gathering the month's material and ordering the print.
+- **Gemini**: the photo desk, and a pass on the articles.
+- **Claude**: formatting and layout.
+- **PrintNewspaper**: printing and delivery, from La Courneuve, France.
+- **The editor**: me. Final say, final cuts.
