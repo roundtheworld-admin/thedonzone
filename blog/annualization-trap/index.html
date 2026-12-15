@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Annualization Trap · Dónal Woods</title>
+<meta name="description" content="Multiply one week of usage by 52 and you might double your forecast. Try moving the week.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css">
+<script>if(new URLSearchParams(location.search).get('mode')==='don-zone')document.documentElement.className='zone'</script>
+<link rel="canonical" href="https://thedonzone.com/blog/annualization-trap/"><meta property="og:title" content="The Annualization Trap"><meta property="og:description" content="Multiply one week of usage by 52 and you might double your forecast. Try moving the week."><meta property="og:type" content="article"><meta property="og:image" content="https://thedonzone.com/cobalt.jpg"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <div class="wrap topbar">
+    <a href="../../index.html" class="brand" aria-label="Dónal Woods, résumé"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 10l6 6-6 6m9 0h7" stroke="var(--paper)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Dónal Woods</a>
+    <nav aria-label="Main" id="nav"><a href="../../index.html">Résumé</a><a href="../../blog/index.html" aria-current="page">Blog</a></nav>
+    <button role="switch" aria-checked="false" id="mode" type="button" title="Switch between the classic and neon themes"><span class="mosaic" aria-hidden="true"></span><span class="modeName">Don Zone</span><span class="switch"></span></button>
+
+  </div>
+</header>
+<main id="content"><article class="post"><a class="breadcrumb" href="../index.html">All posts</a><div class="postHead"><span class="byline"><b>Customer success</b> · 1 min read</span><h1>The Annualization Trap</h1><p>By Dónal Woods</p></div><div class="cover"><span class="graphic peaks" aria-hidden="true"></span></div><p>It’s launch week. Customers are trying every feature. Someone multiplies the last seven days of usage by 52 and puts the result on a slide labeled ARR.</p>
+<p>Run the same calculation over the holidays and you might call an emergency meeting. Both numbers come from the same year of activity.</p>
+<div class="experiment"><h4>Pick a week</h4><p class="fine">52 simulated weeks at $2 per unit. Drag across the chart or use the slider.</p>
+      <div class="plot" aria-hidden="true"></div>
+      <label><span id="weekname">Launch week</span><output id="days" for="week"></output><input id="week" type="range" min="0" max="357" value="84" aria-label="Seven-day window start"></label>
+      <div class="presets"><button data-day="84">Launch</button><button data-day="140">Typical week</button><button data-day="357">Holiday</button></div>
+      <div class="totals" aria-live="polite"><div>Run rate<strong id="claim"></strong></div><div>Full year<strong id="actual"></strong></div><div>Difference<strong id="diff"></strong></div></div>
+    </div>
+<h2>What belongs on the slide?</h2>
+<p>I’d show the seven-day run rate as a short-term signal, alongside a longer trend and any contractual commitments. In this example the full year is actual usage revenue. Calling it recurring revenue would assume the customer has agreed to spend it again.</p>
+<p>Before setting a target, I ask which decision the number will drive. A launch spike can tell me when to staff support. I wouldn’t hire for a year on the strength of it.</p><a class="next" href="../morning-briefing-podcast/index.html"><span>Read next</span><strong>My morning briefing is a podcast of one</strong></a></article></main>
+<footer><div class="wrap"><a href="../../index.html">Dónal Woods</a><a href="../index.html">All posts</a></div></footer>
+<script src="../../shared.js"></script>
+<script src="../../year.js"></script><script src="../demos.js"></script></body></html>

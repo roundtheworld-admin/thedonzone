@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A sleeper car for the web · Dónal Woods</title>
+<meta name="description" content="I wanted a site I could send to a hiring manager and a site with a neon computer. I kept both.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css">
+<script>if(new URLSearchParams(location.search).get('mode')==='don-zone')document.documentElement.className='zone'</script>
+<link rel="canonical" href="https://thedonzone.com/blog/two-modes/"><meta property="og:title" content="A sleeper car for the web"><meta property="og:description" content="I wanted a site I could send to a hiring manager and a site with a neon computer. I kept both."><meta property="og:type" content="article"><meta property="og:image" content="https://thedonzone.com/neon.jpg"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <div class="wrap topbar">
+    <a href="../../index.html" class="brand" aria-label="Dónal Woods, résumé"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 10l6 6-6 6m9 0h7" stroke="var(--paper)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Dónal Woods</a>
+    <nav aria-label="Main" id="nav"><a href="../../index.html">Résumé</a><a href="../../blog/index.html" aria-current="page">Blog</a></nav>
+    <button role="switch" aria-checked="false" id="mode" type="button" title="Switch between the classic and neon themes"><span class="mosaic" aria-hidden="true"></span><span class="modeName">Don Zone</span><span class="switch"></span></button>
+
+  </div>
+</header>
+<main id="content"><article class="post"><a class="breadcrumb" href="../index.html">All posts</a><div class="postHead"><span class="byline"><b>Build log</b> · 2 min read</span><h1>A sleeper car for the web</h1><p>By Dónal Woods</p></div><div class="cover"><img src="../../neon.jpg" alt="A dark translucent desktop computer lit with cyan and pink neon"></div><p>The first version of this site was a pretend newspaper called The Scaled Spectator. It had a visitor counter, letters to the editor and a very strong opinion about Netscape Navigator.</p>
+<p>It made me laugh. It also made you do a lot of work to find out what I actually do.</p>
+<h2>One switch, two moods</h2>
+<p>I kept thinking about sleeper cars. From the pavement they look like something you’d take to the shops. Then the lights change.</p>
+<p>I wanted the résumé to be easy to read the first time you land here. I also wanted to keep the bit of me that enjoys making an ordinary button light up like an arcade floor. Try hovering over Don Zone at the top of the page, then switch it on.</p>
+<p>The computer on the homepage is a pair of AI-generated product shots. The second uses the first as a reference so the keyboard, the mouse and that little command prompt stay in place when the lighting changes.</p>
+<p>The switch has 60 little tiles. I wanted the light to move across them in a wave, so each tile waits a few milliseconds longer than its neighbor. Here’s the timing for column x and row y.</p>
+<pre><code>const delay = x * 14 + Math.abs(2 - y) * 32;
+cell.style.setProperty('--beat', delay + 'ms');</code></pre>
+<p>The middle lights up first. By the time you’ve decided whether to press the button, the whole thing is glowing.</p>
+<h2>What I kept</h2>
+<p>I kept the parts you can play with. Change the number of meetings on my calendar and see which follow-ups still fit. Review a reply before and after you’ve checked the customer’s account.</p>
+<p>That’s the part I used to struggle to explain in interviews. Now I can hand someone the controls.</p>
+<p><a href="../../index.html#rounds">Try the daily planner</a></p><a class="next" href="../scaled-graduation-paradox/index.html"><span>Read next</span><strong>The Scaled Graduation Paradox</strong></a></article></main>
+<footer><div class="wrap"><a href="../../index.html">Dónal Woods</a><a href="../index.html">All posts</a></div></footer>
+<script src="../../shared.js"></script>
+<script src="../../year.js"></script><script src="../demos.js"></script></body></html>
