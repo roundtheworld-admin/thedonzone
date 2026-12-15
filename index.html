@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donal Woods — Scaled Customer Success</title>
+<meta name="description" content="One CSM, 769 accounts and $3.6M in ARR. Explore the tools Donal Woods built to run scaled customer success at Pylon.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script>if(new URLSearchParams(location.search).get('mode')==='don-zone')document.documentElement.className='zone'</script>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<header>
+  <div class="wrap topbar">
+    <a href="#overview" class="brand"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 10l6 6-6 6m9 0h7" stroke="var(--paper)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Donal Woods</a>
+    <nav aria-label="Main" id="nav"><a href="#overview" aria-current="location">Overview</a><a href="#system">The System</a><a href="#writing">Writing</a><a href="#workshop">Workshop</a><a href="#about">About</a></nav>
+    <button role="switch" aria-checked="false" id="mode" type="button" title="Switch between the classic and neon themes">Don Zone <span class="switch"></span></button>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Navigation menu"><span></span><span></span></button>
+  </div>
+</header>
+<main>
+<section id="overview" class="hero wrap">
+  <div class="pitch">
+    <h1>769 accounts.<br>$3.6M ARR.<br><span>One CSM.</span></h1>
+    <p>I’m Donal Woods. I built the systems that let me run scaled customer success at Pylon, from onboarding through renewal.</p>
+    <div class="actions"><a href="#system" class="primary">Explore the system</a><a href="#dobot" class="textlink" id="try"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M10 7.5l6.7 4.5-6.7 4.5z" fill="currentColor"/></svg>Try Dobot</a></div>
+  </div>
+  <button class="machine" aria-label="Switch to Don Zone mode" title="Toggle Don Zone"><img class="day" aria-hidden="true" src="cobalt.jpg" width="1254" height="1254" alt="Translucent blue desktop computer with a glowing command prompt" fetchpriority="high"><img class="night" aria-hidden="true" src="neon.jpg" width="1254" height="1254" alt="The same computer lit by neon pink and cyan" loading="eager"></button>
+</section>
+
+<section id="system" class="soft">
+  <div class="wrap block">
+    <h2>Inside the Don Zone<span class="period">.</span></h2>
+    <p class="lead">The operating system I built to run my book of business.</p>
+    <div class="tabs" role="tablist" aria-label="Explore the system">
+      <button role="tab" aria-selected="true" id="tab-rounds" aria-controls="rounds"><i data-icon="layers"></i>The Rounds</button>
+      <button role="tab" aria-selected="false" id="tab-dobot" aria-controls="dobot" tabindex="-1"><i data-icon="bot"></i>Dobot</button>
+      <button role="tab" aria-selected="false" id="tab-mcp" aria-controls="mcp" tabindex="-1"><i data-icon="nodes"></i>MCP integrations</button>
+      <button role="tab" aria-selected="false" id="tab-activation" aria-controls="activation" tabindex="-1"><i data-icon="pulse"></i>Activation</button>
+    </div>
+    <div class="panel" role="tabpanel" aria-labelledby="tab-rounds" id="rounds">
+      <div class="story">
+        <h3>Who needs me today?</h3>
+        <p>A renewal at risk can’t wait for an empty inbox. Every morning, The Rounds looks at my calendar and the replies I owe, then picks the follow-ups that fit.</p>
+        <p>I budget eight minutes per reply and fifteen per proactive check-in. Move the sliders to see what makes the cut.</p>
+        <details><summary>How I prioritize</summary><p>I check overdue promises, repeat requests and response deadlines first. Then I look for accounts that need a human, like a new team opening four tickets in two weeks or a champion who went quiet after onboarding.</p></details>
+      </div>
+      <div class="instrument">
+        <div class="bar"><strong>Daily capacity</strong><button class="small" id="reset">Reset</button></div>
+        <div class="controls">
+          <label>Replies waiting <output for="inbox" id="replies"></output><input type="range" min="0" max="30" value="12" id="inbox" aria-label="Replies waiting"></label>
+          <label>Meetings <output for="meetings" id="booked"></output><input type="range" min="0" max="6" step=".5" value="2.5" id="meetings" aria-label="Meeting hours"></label>
+          <label>Work budget <output for="budget" id="cap"></output><input type="range" min="3" max="7" step=".5" value="5" id="budget" aria-label="Daily work budget in hours"></label>
+        </div>
+        <div class="meter" aria-hidden="true"><b></b><b></b><b></b></div>
+        <div class="result" aria-live="polite" id="capacity"></div>
+        <div class="queue" id="queue"></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" aria-labelledby="tab-dobot" id="dobot" hidden>
+      <div class="story">
+        <h3>A second pair of eyes.</h3>
+        <p>Dobot reads the thread, checks what I’ve promised, and drafts a reply in my voice. It also tells me what I still need to verify before I hit send.</p>
+        <p>Pick a sample ticket and review the evidence. You can change the draft here without sending anything.</p>
+        <details><summary>How Dobot learns my voice</summary><p>I started with replies I’d written. When I correct a draft, I save the lesson so a stale help article doesn’t bring the same mistake back into tomorrow’s queue.</p></details>
+      </div>
+      <div class="instrument">
+        <div class="bar"><strong>Dobot</strong><span>Fictional tickets</span></div>
+        <label class="selectbox">Customer question<select id="ticket"><option>Feature rollout</option><option>Trial extension</option><option>Billing follow-up</option></select></label>
+        <blockquote id="question"></blockquote>
+        <div id="evidence"></div><label class="check"><input type="checkbox" id="verified"><span id="confirm"></span></label>
+        <label class="draft">Suggested reply<textarea rows="4" id="reply"></textarea></label>
+        <div class="bar bottom"><span id="review" role="status"></span><button class="small" id="restore">Reset draft</button></div>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" aria-labelledby="tab-mcp" id="mcp" hidden>
+      <div class="story">
+        <h3>One account, many signals.</h3>
+        <p>I built the Don Zone in React and Express, with four Model Context Protocol (MCP) servers connecting Claude to the tools I use every day.</p>
+        <p>Here’s how a single question moves through the stack. Pick a workflow to see the evidence, the decision and where I step in.</p>
+        <details><summary>How I check the numbers</summary><p>Code calculates the metrics before Claude writes a summary. I compare every count and timestamp in the draft against the original values. A mismatch stops the update for review.</p></details>
+      </div>
+      <div class="instrument"><div class="bar"><strong>Workflow explorer</strong><span>Sample data</span></div>
+        <label class="selectbox">What should I check?<select id="flow"><option>Is this team ready to expand?</option><option>Who needs onboarding help?</option><option>Can I send this renewal recap?</option><option>Should this account graduate?</option></select></label>
+        <ol class="steps" id="steps" aria-live="polite"></ol>
+      </div>
+    </div>
+    <div class="panel" role="tabpanel" aria-labelledby="tab-activation" id="activation" hidden>
+      <div class="story">
+        <h3>Past the first click.</h3>
+        <p>Switching on an AI feature takes a second. The harder part is getting a team to use it often enough to change how they work.</p>
+        <p>I track repeat usage over two weeks. A practitioner might need help getting started. Their champion needs evidence that the team is getting something back.</p>
+        <details><summary>What counts as activation?</summary><p>I separate enabling the feature (T1) from working it into everyday use (T2). For the rollout in this example, I look for adoption across 10–20% of eligible work, then compare like-for-like business hours before and after the trial.</p></details>
+      </div>
+      <div class="instrument"><div class="bar"><strong>Customer.io draft</strong><button class="small" id="payload">View JSON</button></div>
+        <div id="email"><div class="fine">Sample beta recap · Acme AI</div><h4>Your first three weeks with agents</h4>
+        <p>With the same 15 teammates replying, you handled 18% more tickets per week. Your customers got a first reply 30% faster.</p>
+        <table><thead><tr><th>Metric</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Median first reply</td><td>15.2 min</td><td>10.6 min</td></tr><tr><td>Median second reply</td><td>17.3 min</td><td>13.1 min</td></tr><tr><td>Weekly tickets</td><td>186</td><td>220</td></tr></tbody></table><div class="fine">Three weeks before and after launch, business hours only. Draft held for review.</div></div>
+        <pre id="json" hidden></pre>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="writing" class="wrap block">
+  <h2>Writing<span class="period">.</span></h2><p class="lead">Two ways a dashboard can tell the wrong story.</p>
+  <div class="essays">
+    <button class="essay" data-open="graduation"><span class="graphic branching" aria-hidden="true"></span><span class="essaybody"><strong>The Scaled Graduation Paradox</strong><span>What happens when the accounts growing fastest leave your book?</span><b>Read and explore</b></span></button>
+    <button class="essay" data-open="annualization"><span class="graphic peaks" aria-hidden="true"></span><span class="essaybody"><strong>The Annualization Trap</strong><span>Pick seven days of usage and see how easily a forecast can double.</span><b>Read and explore</b></span></button>
+  </div>
+</section>
+<section id="workshop" class="soft">
+  <div class="wrap block">
+    <h2>Workshop &amp; field notes<span class="period">.</span></h2>
+    <div class="notes">
+      <div class="vacation">
+        <i data-icon="palm"></i><h3>The Vacation Shamer</h3>
+        <p>A teammate opens a support ticket on vacation. Notion knows they’re off, PostHog catches the visit, and Slack delivers a gentle roast.</p>
+        <div class="sample"><p id="roast" aria-live="polite"></p><button id="again" class="small">Generate another</button></div>
+      </div>
+      <div class="faq"><h3>Notes from the field</h3>
+        <details open><summary>What if I’m the one on leave?</summary><p>If covering for me requires reading my mind, I’ve built a bottleneck. I put the open promises, account states and next steps into shared queues so someone else can pick up the book.</p></details>
+        <details><summary>Which users count toward expansion?</summary><p>I start with people who sent more than five replies in the last 30 days. I compare that count with paid seats. A gap gives me a reason to ask how the team works before I suggest a plan change.</p></details>
+        <details><summary>What stays human?</summary><p>I decide when to bring up money, who needs a call and whether a reply is ready. A low health score or an open churn signal stops an automated renewal recap. That’s when I want a conversation.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="about" class="wrap block">
+  <div class="aboutcopy"><h2>About me<span class="period">.</span></h2>
+    <p>I’m Donal Woods, a founding scaled customer success manager at Pylon. I’m based in San Francisco, by way of Dublin.</p>
+    <p>I’ve helped build customer success teams at eDesk, Segment and Pylon. Along the way I’ve worked in enterprise CS at CleverTap and Sitecore, and in scaled CS at Monte Carlo Data.</p>
+    <p>My favorite thing to build is the tool I wish I’d had on Monday morning.</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Donal Woods</span><a href="#overview">Back to top</a></div></footer>
+<dialog id="graduation" aria-labelledby="gradtitle">
+  <div class="modalbar"><span>Portfolio economics</span><button class="close" aria-label="Close essay">×</button></div>
+  <article><h2 id="gradtitle">The Scaled Graduation Paradox</h2>
+    <p>When one of my fastest-growing customers gets a dedicated CSM, the revenue disappears from my book. The customer is still paying us. In fact, they’re paying us more.</p>
+    <p>Picture ten customers who each add $5,000 in annual recurring revenue. If four graduate, the scaled team’s closing snapshot shows just $30,000 of the $50,000 it helped create. That gap gets bigger as the program gets better at finding expansion.</p>
+    <div class="experiment"><h4>Follow the expansion</h4><p class="fine">Illustrative cohort · 10 accounts · $5,000 in expansion each</p>
+      <label>Accounts graduating <output id="gradnum" for="grad"></output><input type="range" id="grad" aria-label="Accounts graduating" min="0" max="10" value="4"></label><div class="squares" aria-hidden="true"></div>
+      <div class="totals" aria-live="polite"><div>Kept in scaled<strong id="kept"></strong></div><div>Graduated<strong id="moved"></strong></div><div>Company total<strong>$50,000</strong></div></div>
+    </div>
+    <h3>Keep two ledgers.</h3>
+    <p>For staffing, I need to know what I own today. For performance, I need to know what happened to the customers I started with. I record the transfer date and ARR at handoff so I can answer both questions without claiming the next CSM’s work.</p>
+    <p>My quarterly review separates new business, expansion, contraction, churn and transfers. That’s how I put our 27% net book ARR growth in context. I can point to the revenue still on my desk and the revenue that left for a good reason.</p>
+  </article>
+</dialog>
+<dialog id="annualization" aria-labelledby="anntitle">
+  <div class="modalbar"><span>Measurement</span><button class="close" aria-label="Close essay">×</button></div>
+  <article>
+    <h2 id="anntitle">The Annualization Trap</h2>
+    <p>It’s launch week. Customers are trying every feature. Someone multiplies the last seven days of usage by 52 and puts the result on a slide labeled ARR.</p>
+    <p>Run the same calculation over the holidays and you might call an emergency meeting. Both numbers come from the same year of activity.</p>
+    <div class="experiment"><h4>Pick a week</h4><p class="fine">52 simulated weeks at $2 per unit. Drag across the chart or use the slider.</p>
+      <div class="plot" aria-hidden="true"></div>
+      <label><span id="weekname">Launch week</span><output id="days" for="week"></output><input id="week" type="range" min="0" max="357" value="84" aria-label="Seven-day window start"></label>
+      <div class="presets"><button data-day="84">Launch</button><button data-day="140">Typical week</button><button data-day="357">Holiday</button></div>
+      <div class="totals" aria-live="polite"><div>Run rate<strong id="claim"></strong></div><div>Full year<strong id="actual"></strong></div><div>Difference<strong id="diff"></strong></div></div>
+    </div>
+    <h3>What belongs on the slide?</h3>
+    <p>I’d show the seven-day run rate as a short-term signal, alongside a longer trend and any contractual commitments. In this example the full year is actual usage revenue. Calling it recurring revenue would assume the customer has agreed to spend it again.</p>
+    <p>Before setting a target, I ask which decision the number will drive. A launch spike can tell me when to staff support. I wouldn’t hire for a year on the strength of it.</p>
+  </article>
+</dialog>
+<script src="year.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
