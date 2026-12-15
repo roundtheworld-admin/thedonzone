@@ -430,6 +430,19 @@ article h3{font-size:1.7rem;margin-top:36px}
 @keyframes icon-beat{0%,100%{transform:scale(1)}45%{transform:scale(1.16)}}
 @media(prefers-reduced-motion:reduce){
  .featured:hover .cover>*,.postrow:hover .cover>*,.essay:hover{transform:none}
- .display-fx{display:none}
+ /* Keep the still illustration accessible when animation is disabled. */
+ .display-fx .sweep,.display-fx .cursorShade{display:none}
+ .zone .machine .desk .expression,.holiday .expression{opacity:1}
+}
+/* The boot timer may end while the pointer is already over the screen.
+   Keep the face visible for the full interaction, independently of timers. */
+@media screen{
+ .machine:is(:hover,:focus-visible) .desk .expression,
+ .vacation-photo:hover .holiday .expression,
+ a:focus-visible .vacation-photo .holiday .expression{opacity:1}
+ .machine:is(:hover,:focus-visible) .cursorShade{animation:none}
+}
+@media screen and (hover:none){
+ .zone .machine .desk .expression{opacity:1}
 }
 @media print{.display-fx{display:none}}

@@ -27,7 +27,7 @@ const page=(prefix,title,desc,body,post=false)=>{
    .replace(/<title>.*<\/title>/,'<title>'+esc(title)+' · Dónal Woods</title>')
    .replace(/<meta name="description".*>/,'<meta name="description" content="'+esc(desc)+'">')
    .replace('href="mark.svg"','href="'+prefix+'mark.svg"')
-   .replace('href="style.css"','href="'+prefix+'style.css"')
+   .replace('href="style.css','href="'+prefix+'style.css')
    .replace('href="#overview">Skip','href="#content">Skip')
    .replace('href="#overview" class="brand"','href="'+prefix+'index.html" class="brand"')
    .replace('href="#overview" aria-current="page"','href="'+prefix+'index.html"')
