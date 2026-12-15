@@ -68,10 +68,10 @@ $('#verified').onchange=$('#restore').onclick=draft;
 $('#reply').oninput=()=>put('#review',$('#verified').checked?'Edited · review before sending':'Edited · check pending');
 draft();
 const flows=[
-  [['Pylon + Snowflake','The account pays for 8 seats. Fourteen people sent more than five replies each in the last 30 days.'],['Don Zone','Subtract paid seats from active repliers. Six people may need seats. Passive viewers don’t count.'],['My decision','Check the contract and ask the champion how the team is staffed before discussing a quote.']],
-  [['Typeform + Pylon','A new team selected the Growth track during setup.'],['PostHog + Customer.io','The team enabled the feature, then went quiet for a week. Offer a walkthrough to the practitioner.'],['My decision','Check the open support threads before sending a nudge. A blocker needs a reply first.']],
-  [['Pylon','The account renews in 60 days. An unresolved issue includes a cancellation request.'],['Don Zone','The risk check blocks the scheduled year-in-review message.'],['My decision','Talk to the customer about the issue before bringing up renewal.']],
-  [['Funding signal + Pylon','A funding announcement matches the customer’s domain. Seat usage has climbed for two months.'],['Slack','Ask the receiving CSM to review the handoff. A funding announcement alone can’t transfer ownership.'],['Don Zone','On approval, record the new owner, transfer date and recurring revenue so the move is visible in reporting.']]
+  [['Product usage + Snowflake','The account pays for 8 seats. Fourteen people sent more than five replies each in the last 30 days.'],['Don Zone','Subtract paid seats from active repliers. Six people may need seats. Passive viewers don’t count.'],['My decision','Check the contract and ask the champion how the team is staffed before discussing a quote.']],
+  [['Typeform + Product usage','A new team selected the Growth track during setup.'],['PostHog + Customer.io','The team enabled the feature, then went quiet for a week. Offer a walkthrough to the practitioner.'],['My decision','Check the open support threads before sending a nudge. A blocker needs a reply first.']],
+  [['Product usage','The account renews in 60 days. An unresolved issue includes a cancellation request.'],['Don Zone','The risk check blocks the scheduled year-in-review message.'],['My decision','Talk to the customer about the issue before bringing up renewal.']],
+  [['Funding signal + Product usage','A funding announcement matches the customer’s domain. Seat usage has climbed for two months.'],['Slack','Ask the receiving CSM to review the handoff. A funding announcement alone can’t transfer ownership.'],['Don Zone','On approval, record the new owner, transfer date and recurring revenue so the move is visible in reporting.']]
 ];
 function workflow(){
   $('#steps').innerHTML=flows[$('#flow').selectedIndex].map(([name,body])=>'<li><strong>'+name+'</strong><span>'+body+'</span></li>').join('');

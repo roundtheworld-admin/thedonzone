@@ -13,7 +13,7 @@ So I built the Vacation Shamer.
 
 ## Three tools and a very small job for AI
 
-Notion knows who’s on leave. PostHog knows when somebody opens Pylon. A little function checks whether those two things have happened to the same person on the same day.
+Notion knows who’s on leave. PostHog knows when somebody opens the product. A little function checks whether those two things have happened to the same person on the same day.
 
 If they have, the team’s Slack channel gets a gentle roast. I gave the writer ten different angles to work with. There are only so many times you can tell a colleague to put the laptop down before you have to get creative.
 
