@@ -4,6 +4,8 @@ Summary: I wanted a keepsake from the first month of my child’s life. So I put
 Date: 2026-12-14
 Order: 6
 
+![The San Francisco Donicle masthead](donicle-masthead.png)
+
 For the last two years I have been subscribed to the San Francisco Chronicle. I was fatigued by the never ending nature of American news, but I still wanted to keep informed, and the physical newspaper turned out to be the answer. It arrives, you read it, it ends.
 
 Every Sunday the big paper would land and I would read it in my armchair in the bay window, looking over my domain. I would read about the people who had died and the amazing things they had done in their lives. It was a great way to connect with a new city. And the physical paper had a second life as a memento of our time here: the baseball game we went to, to see the Giants lose, again, the parade in Chinatown, the lists of the best restaurants to try.
