@@ -34,7 +34,7 @@ function applyMode(enabled){
   $('meta[name=theme-color]').content=enabled?'#000000':'#ffffff';
   links.forEach(a=>{
     const url=new URL(a.href);
-    if(enabled)url.searchParams.set('mode','don-zone');else url.searchParams.delete('mode');
+    if(enabled)url.searchParams.set('mode','don-zone');else{url.searchParams.delete('mode');if(location.pathname.includes('/blog'))url.searchParams.set('mode','classic')}
     if(location.protocol!=='file:')url.pathname=url.pathname.replace(/index[.]html$/,'');
     a.href=url.href;
   });
@@ -48,7 +48,7 @@ function toggleMode(){
   clearTimeout(timer);
   timer=setTimeout(()=>mode.classList.remove('lit'),850);
   const url=new URL(location.href);
-  if(enabled)url.searchParams.set('mode','don-zone');else url.searchParams.delete('mode');
+  if(enabled)url.searchParams.set('mode','don-zone');else{url.searchParams.delete('mode');if(location.pathname.includes('/blog'))url.searchParams.set('mode','classic')}
   try{history.replaceState(null,'',url)}catch{}
 }
 mode.onclick=toggleMode;

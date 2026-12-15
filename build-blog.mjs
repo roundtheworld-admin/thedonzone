@@ -24,14 +24,17 @@ const entries=readdirSync('posts').filter(n=>/^[a-z0-9-]+\.md$/.test(n)).map(fil
 }).filter(p=>p.draft!=='true').sort((a,b)=>(b.date||'').localeCompare(a.date||'')||Number(b.order||0)-Number(a.order||0));
 const page=(prefix,title,desc,body,post=false)=>{
   const head=home.split('<main>')[0].replace(/<link rel="canonical"[^>]*>\n?/g,'').replace(/<meta (?:property="og:|name="twitter:)[^>]*>\n?/g,'')
-   .replace(/<title>.*<\/title>/,'<title>'+esc(title)+' · Dónal Woods</title>')
+   .replace(/<title>.*<\/title>/,'<title>'+esc(title==='The Don Zone'?title:title+' · The Don Zone')+'</title>')
    .replace(/<meta name="description".*>/,'<meta name="description" content="'+esc(desc)+'">')
    .replace('href="mark.svg"','href="'+prefix+'mark.svg"')
    .replace('href="style.css','href="'+prefix+'style.css')
    .replace('href="#overview">Skip','href="#content">Skip')
    .replace('href="#overview" class="brand"','href="'+prefix+'index.html" class="brand"')
    .replace('href="#overview" aria-current="page"','href="'+prefix+'index.html"')
-   .replace('href="blog/index.html"','href="'+prefix+'blog/index.html" aria-current="page"');
+   .replace('href="blog/index.html"','href="'+prefix+'blog/index.html" aria-current="page"')
+   .replace('aria-label="Dónal Woods, résumé"','aria-label="The Don Zone"')
+   .replace('</svg>Dónal Woods</a>','</svg>The Don Zone</a>')
+   .replace("get('mode')==='don-zone'","get('mode')!=='classic'");
   const item=post?entries.find(p=>p.title===title):entries[0];
   const url='https://thedonzone.com/blog/'+(post?item.slug+'/':'');
   const image=item.cover&&!['branching','peaks'].includes(item.cover)?new URL(item.cover,'https://thedonzone.com/blog/').href:'https://thedonzone.com/cobalt.jpg';
@@ -48,10 +51,10 @@ const link=p=>p.slug+'/index.html';
 if(!entries.length)throw Error('Keep at least one public article.');
 const [featured,...rest]=entries;
 const intro='AI experiments, side projects and notes on what I’m building.';
-const content='<div class="wrap journal"><h1>Field notes<span class="period">.</span></h1><p class="lead">'+intro+'</p>'+
+const content='<div class="wrap journal"><h1>The Don Zone<span class="period">.</span></h1><p class="lead">'+intro+'</p>'+
   '<a class="featured" href="'+link(featured)+'"><div class="cover">'+cover(featured)+'</div><div class="featureCopy">'+meta(featured)+'<h2>'+esc(featured.title)+'</h2><p>'+esc(featured.summary)+'</p><span class="read">Read post</span></div></a>'+
   '<h2 class="more">More posts</h2><div class="postlist">'+rest.map(p=>'<a class="postrow" href="'+link(p)+'"><div class="cover">'+cover(p)+'</div><div>'+meta(p)+'<h3>'+esc(p.title)+'</h3><p>'+esc(p.summary)+'</p></div></a>').join('')+'</div></div>';
-writeFileSync('blog/index.html',page('../','Field notes',intro,content));
+writeFileSync('blog/index.html',page('../','The Don Zone',intro,content));
 function inline(s){
   return esc(s).replace(/\[([^\]]+)\]\(((?:https?:\/\/|\.\.?\/|\/|#)[^)\s]+)\)/g,'<a href="$2">$1</a>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
 }
