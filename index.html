@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://thedonzone.com/neon.jpg">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css?v=shades2">
+<link rel="stylesheet" href="style.css?v=tour2">
 <script>if(new URLSearchParams(location.search).get('mode')==='don-zone')document.documentElement.className='zone'</script>
 </head>
 <body>
@@ -58,7 +58,7 @@
       <div class="job"><div><h3>B2B SaaS company</h3><span>Mar 2025 – Present</span></div><div>
       <h4>Founding Scaled CSM</h4><p>I built the routing, onboarding and renewal systems, ran the book solo, then grew the team to two CSMs. I own renewals and expansion from quote to close.</p>
       <p>In Q3 2026, I handled 860 issues and took 118 customer calls as the only CSM on the book. Our self-service onboarding brought in 78 new accounts. Another 30 graduated to dedicated CSMs.</p>
-      <div class="samples"><a href="#rounds">Plan a day</a><a href="#dobot">Review a Dobot draft</a><a href="#activation">See an activation recap</a></div></div></div>
+      <div class="samples"><a href="#rounds">Plan a day</a><a href="#dobot">Review a Dobot draft</a><a href="#releases">Follow a feature request</a><a href="#renewals">Check a renewal</a></div></div></div>
       <div class="job"><div><h3>CleverTap</h3><span>Aug 2024 – Feb 2025</span></div><div><h4>Customer Success Manager</h4><p>I owned adoption and renewals for a portfolio of customer accounts. When data stopped flowing, I worked with product and engineering to trace the problem through the API integration.</p></div></div>
       <div class="job"><div><h3>Sitecore</h3><span>Oct 2023 – Mar 2024</span></div><div><h4>Senior Customer Success Manager</h4><p>I ran enterprise onboarding and quarterly reviews, using deployment health to decide what each customer should tackle next.</p></div></div>
       <div class="job"><div><h3>Monte Carlo Data</h3><span>Sep 2022 – Sep 2023</span></div><div><h4>Scaled CSM</h4><p>I built Looker and Salesforce dashboards to connect changes in data health with renewal risk, and standardized onboarding across customer segments.</p></div></div>
@@ -75,78 +75,202 @@
     </div>
   </div>
 </section>
-<section id="system">
+<section id="system" aria-labelledby="system-title">
   <div class="wrap block">
-    <h2>Inside the Don Zone<span class="period">.</span></h2>
-    <p class="lead">Four working examples from the system I built.</p>
-    <div class="tabs" role="tablist" aria-label="Explore my work">
+    <h2 id="system-title">Inside the Don Zone<span class="period">.</span></h2>
+    <p class="lead">Four workflows from my day. The accounts are fictional, and nothing gets sent.</p>
+    <div class="tabs" role="tablist" aria-label="Don Zone workflows">
       <button role="tab" aria-selected="true" id="tab-rounds" aria-controls="rounds"><i data-icon="layers"></i>The Rounds</button>
-      <button role="tab" aria-selected="false" id="tab-dobot" aria-controls="dobot" tabindex="-1"><i data-icon="bot"></i>Dobot</button>
-      <button role="tab" aria-selected="false" id="tab-mcp" aria-controls="mcp" tabindex="-1"><i data-icon="nodes"></i>MCP integrations</button>
-      <button role="tab" aria-selected="false" id="tab-activation" aria-controls="activation" tabindex="-1"><i data-icon="pulse"></i>Activation</button>
+      <button role="tab" aria-selected="false" id="tab-dobot" aria-controls="dobot" tabindex="-1"><i data-icon="bot"></i>Mailbox &amp; Dobot</button>
+      <button role="tab" aria-selected="false" id="tab-releases" aria-controls="releases" tabindex="-1"><i data-icon="nodes"></i>Releases</button>
+      <button role="tab" aria-selected="false" id="tab-renewals" aria-controls="renewals" tabindex="-1"><i data-icon="pulse"></i>Renewal recap</button>
     </div>
-    <div class="panel" role="tabpanel" aria-labelledby="tab-rounds" id="rounds">
-      <div class="story">
-        <h3>Who needs me today?</h3>
-        <p>A renewal at risk can’t wait for an empty inbox. Every morning, The Rounds looks at my calendar and the replies I owe, then picks the follow-ups that fit.</p>
-        <p>I budget eight minutes per reply and fifteen per proactive check-in. Move the sliders to see what makes the cut.</p>
-        <details><summary>How I prioritize</summary><p>I check overdue promises, repeat requests and response deadlines first. Then I look for accounts that need a human, like a new team opening four tickets in two weeks or a champion who went quiet after onboarding.</p></details>
+    <div role="tabpanel" id="rounds" aria-labelledby="tab-rounds" class="tour" >
+      <ol class="dz-route" aria-label="Tools in this workflow"><li><i class="tool-support"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 8-13 8 13H4Zm4-6h8M6 14h12M5 20h14"/></svg></i><div><b>Support platform</b><span>Replies due</span></div></li>
+<li><i class="tool-slack"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v6m5-1h6m-5 5v6m-5-5H4M4 9h.1M15 4h.1M20 15h.1M9 20h.1" stroke-width="3.4"/></svg></i><div><b>Slack</b><span>Urgent requests</span></div></li>
+<li><i class="tool-calendar"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4m-7 8 2 2 4-4"/></svg></i><div><b>Calendar</b><span>Time available</span></div></li>
+<li><i class="tool-donzone"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 7 5 5-5 5m7 0h6" stroke-width="2.5"/></svg></i><div><b>Don Zone</b><span>Today’s rounds</span></div></li></ol>
+      <div class="screen mission">
+  <div class="screen-top">
+    <div class="radar" aria-hidden="true"><i></i></div>
+    <div><small>Mission control</small><h3>The Rounds</h3></div>
+    <button id="reset" class="tour-btn">Reset day</button>
+  </div>
+  <div class="mission-grid">
+    <div class="scheduler">
+      <small>Now · Mailbox</small>
+      <div class="load-row"><b id="reply-count"></b><div class="dz-stepper"><button id="less" aria-label="Clear one reply">−</button><button id="more" aria-label="Add one reply">+</button></div></div>
+      <p id="reply-cost"></p>
+      <label><input id="meeting" type="checkbox">Add a one-hour meeting</label>
+      <div class="dz-budget" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p id="limit-line"></p>
+      <strong id="plan-status" role="status"></strong>
+      <p class="tour-hint">I reserve eight minutes per reply. Clear one to see which call fits.</p>
+    </div>
+    <div class="roster"><small>Today’s rounds <b id="hand-count"></b></small>
+      <ul class="dz-list" id="hand" aria-label="Follow-ups in priority order"></ul>
+    </div>
+  </div>
+</div>
+
+      <details class="tour-story"><summary>Who needs me today?</summary><div><p>One new customer has opened five tickets in ten days. Another hasn’t said a word in over two weeks. Only one of them is in my inbox.</p>
+        <p>When I run The Rounds, it checks my calendar, sets time aside for replies and picks the follow-ups I can fit. Clear one reply to see which call now fits.</p>
+          <p>I’ve capped this part of my day at two and a half hours. Each reply gets eight minutes. Urgent Slack requests come first in the time left, then the system works down the list by priority, skipping anything that won’t fit.</p>
+          <p>I look for a rush of questions in the first 90 days, silence after onboarding with no open issue, and renewals within 60 days that need a person. If my calendar changes, I can deal again and keep what I’ve finished.</p>
+        </div></details>
+    </div>
+    <div role="tabpanel" id="dobot" aria-labelledby="tab-dobot" class="tour" hidden>
+      <ol class="dz-route" aria-label="Tools in this workflow"><li><i class="tool-support"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 8-13 8 13H4Zm4-6h8M6 14h12M5 20h14"/></svg></i><div><b>Support platform</b><span>Open threads</span></div></li>
+<li><i class="tool-donzone"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 7 5 5-5 5m7 0h6" stroke-width="2.5"/></svg></i><div><b>Don Zone</b><span>Prioritise</span></div></li>
+<li><i class="tool-dobot"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="4"/><path d="M12 7V3H9m0 10v2m6-2v2M3 12H1m22 0h-2"/></svg></i><div><b>Dobot</b><span>Draft on request</span></div></li>
+<li><i class="tool-support"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 8-13 8 13H4Zm4-6h8M6 14h12M5 20h14"/></svg></i><div><b>Support platform</b><span>Review &amp; send</span></div></li></ol>
+      <div class="screen postroom">
+  <div class="screen-top">
+    <svg class="po-scene" viewBox="0 0 500 72" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" shape-rendering="crispEdges">
+    <defs>
+      <g id="po-tree"><path fill="#775138" d="M-2-10h4V1h-4z"/><path fill="#296959" d="M-3-27h6v3h3v4h3v9H6v4H2v-2h-7v-2h-4v-9h3v-4h3z"/><path fill="#5c9953" d="M-3-27h6v3h3v7H3v3h-6v2h-5v-8h2v-4h3z"/><path fill="#a2c854" d="M-4-24h5v3h-4v4h-4v-4h3z"/></g>
+      <g id="po-cloud" fill="#fffbe6"><path d="M0 0h7v-3h6v-5h6v-3h13v3h5v6h9v2h7v3H0z"/><path fill="#e1f1e9" d="M3 3h46v2H3z"/></g>
+      <g id="po-blade"><path fill="#795743" d="M0 0v-24h-2V0z"/><path fill="#fff7cc" stroke="#8c6846" stroke-width="1" d="M-7-8v-16h6v16z"/><path fill="#cdae76" d="M-7-21h6v1h-6zm0 5h6v1h-6zm0 5h6v1h-6z"/></g>
+    </defs>
+    <path fill="#fff6aa" d="M275 11h13v2h4v4h3v4h2v11h-2v4h-3v4h-4v2h-13v-2h-4v-4h-3v-4h-2V21h2v-4h3v-4h4z"/>
+    <g class="po-clouds"><use href="#po-cloud" x="79" y="22"/><use href="#po-cloud" x="211" y="13"/><use href="#po-cloud" x="303" y="25"/><use href="#po-cloud" x="444" y="16"/></g>
+    <path fill="#92c2b5" d="M0 53h73v-5h54v-3h14v-3h8v-3h7v-3h13v-3h15v4h8v4h13v5h18v-3h11v-4h8v-5h6v-3h8v2h7v3h7v4h6v3h19v-3h14v-4h16v-4h15v4h12v4h74v-4h26v4h48v32H0z"/>
+    <path fill="#629c83" d="M78 60v-8h62v-4h54v-3h9v-4h15v-3h3v-3h14v3h7v3h8v5h24v2h48v-6h37v-4h27v-3h22v4h11v4h24v-5h38v-5h19v39H78z"/>
+    <path fill="#9bc365" d="M12 69h65v-7h37v-5h19v-4h34v-5h28v3h36v3h31v-3h48v-3h42v-4h50v3h45v-4h53v29H12z"/>
+    <path fill="#e5d275" d="M62 69h60v-5h49v-4h51v-4h44v-2h41v2h55v3h31v5h34v8H62z"/>
+    <path fill="#faf0b4" d="M206 65h12v-3h12v-3h11v-2h6v2h-5v3h-10v3h-8v2h-18zm47 0h22v-3h8v-3h7v-2h5v3h-6v4h-8v3h-28z"/>
+    <use href="#po-tree" transform="translate(137 56) scale(0.55)"/><use href="#po-tree" transform="translate(152 57) scale(0.75)"/><use href="#po-tree" transform="translate(162 58) scale(0.95)"/><use href="#po-tree" transform="translate(306 59) scale(0.55)"/><use href="#po-tree" transform="translate(314 56) scale(0.75)"/><use href="#po-tree" transform="translate(371 57) scale(0.95)"/><use href="#po-tree" transform="translate(445 58) scale(0.55)"/><use href="#po-tree" transform="translate(459 59) scale(0.75)"/><use href="#po-tree" transform="translate(496 56) scale(0.95)"/>
+    <path fill="#815237" d="M332 52l4-28h12l4 28z"/><path fill="#f9e3b4" d="M333 51l4-26h9l4 26z"/><path fill="#cd6040" d="M331 26v-3h3v-4h3v-3h8v3h3v4h3v3z"/><path fill="#765043" d="M339 52V41h5v11z"/>
+    <g transform="translate(341 26)"><g class="po-mill"><use href="#po-blade" transform="rotate(0)"/><use href="#po-blade" transform="rotate(90)"/><use href="#po-blade" transform="rotate(180)"/><use href="#po-blade" transform="rotate(270)"/></g><circle r="3" fill="#6e4434"/><circle r="1.5" fill="#ffe5a8"/></g>
+    <path fill="#874436" d="M386 51V34l12-13h25l13 13v17z"/><path fill="#d85841" d="M386 36l13-12 14 12v16h-27z"/><path fill="#a74234" d="M413 36h23v16h-23z"/>
+    <path fill="#3e5960" d="M381 36h5l13-13 14 14h26l-14-17h-27z"/><path fill="#fff0c6" d="M383 35l15-15h3l15 15v3h-3l-14-14-13 14h-3zM393 40h13v12h-13zM397 30h5v5h-5zM420 40h5v6h-5zm9 0h5v6h-5z"/>
+    <path fill="#914639" d="M395 42h9v10h-9z"/><path stroke="#ffdda4" d="m395 42 9 10m0-10-9 10"/>
+    <path fill="#6caa56" d="M0 72v-4h96v-3h56v-5h57v3h42v3h53v-7h45v-4h45v-4h106v21z"/>
+    <path fill="#c89b5f" d="M195 65h305v5H195z"/><path fill="#f4d891" d="M164 64h336v3H164z"/>
+    <g class="po-van">
+      <path fill="#653e35" d="M198 61V44h21v4h7v3h3v3h3v9h-34z"/>
+      <path fill="#d64535" d="M199 45h19v16h-19zm20 4h6v3h2v3h4v6h-12z"/>
+      <path fill="#fff3cd" d="M199 45h19v3h-19zm4 6h10v7h-10zm17-1h4v2h2v3h-6zm9 7h2v2h-2z"/>
+      <path stroke="#ce513c" fill="none" d="m203 51 5 4 5-4"/><path fill="#94cfdb" d="M220 51h3v2h2v2h-5z"/>
+      <circle cx="205" cy="63" r="3.8" fill="#324047"/><circle cx="205" cy="63" r="1.5" fill="#ffedbe"/><circle cx="225" cy="63" r="3.8" fill="#324047"/><circle cx="225" cy="63" r="1.5" fill="#ffedbe"/>
+    </g>
+    <use href="#po-tree" transform="translate(130 71) scale(1.14)"/><use href="#po-tree" transform="translate(175 71) scale(1.28)"/><use href="#po-tree" transform="translate(475 71) scale(1.42)"/><use href="#po-tree" transform="translate(488 71) scale(1.56)"/>
+    <path fill="#397659" d="M0 71h123v-5h32v3h67v-1h53v2h39v-2h76v-3h65v-4h45v11H0z"/>
+    <path fill="#ffe18a" d="M137 68h2v2h-2z"/><path fill="#ffe18a" d="M184 69h2v2h-2z"/><path fill="#ffe18a" d="M231 70h2v2h-2z"/><path fill="#ffe18a" d="M278 71h2v2h-2z"/><path fill="#ffe18a" d="M325 68h2v2h-2z"/><path fill="#ffe18a" d="M372 69h2v2h-2z"/><path fill="#ffe18a" d="M419 70h2v2h-2z"/><path fill="#ffe18a" d="M466 71h2v2h-2z"/><path fill="#ffe18a" d="M156 68h2v2h-2z"/><path fill="#ffe18a" d="M203 69h2v2h-2z"/><path fill="#ffe18a" d="M250 70h2v2h-2z"/><path fill="#ffe18a" d="M297 71h2v2h-2z"/><path fill="#ffe18a" d="M344 68h2v2h-2z"/><path fill="#ffe18a" d="M391 69h2v2h-2z"/><path fill="#ffe18a" d="M438 70h2v2h-2z"/><path fill="#ffe18a" d="M485 71h2v2h-2z"/><path fill="#ffe18a" d="M175 68h2v2h-2z"/><path fill="#ffe18a" d="M222 69h2v2h-2z"/><path fill="#ffe18a" d="M269 70h2v2h-2z"/><path fill="#ffe18a" d="M316 71h2v2h-2z"/><path fill="#ffe18a" d="M363 68h2v2h-2z"/><path fill="#ffe18a" d="M410 69h2v2h-2z"/><path fill="#ffe18a" d="M457 70h2v2h-2z"/><path fill="#ffe18a" d="M147 71h2v2h-2z"/><path fill="#ffe18a" d="M194 68h2v2h-2z"/><path fill="#ffe18a" d="M241 69h2v2h-2z"/><path fill="#ffe18a" d="M288 70h2v2h-2z"/><path fill="#ffe18a" d="M335 71h2v2h-2z"/><path fill="#ffe18a" d="M382 68h2v2h-2z"/><path fill="#ffe18a" d="M429 69h2v2h-2z"/><path fill="#ffe18a" d="M476 70h2v2h-2z"/><path fill="#ffe18a" d="M166 71h2v2h-2z"/>
+  </svg>
+    <div class="post-flag" aria-hidden="true"></div>
+    <div><h3>The Mailbox</h3><b>2 new · 1 on you</b></div>
+  </div>
+  <div class="post-grid">
+    <div id="ticket" class="letter-box">
+      <small>To answer · 3</small>
+      <button aria-pressed="true"><b>Birch</b><strong>Renewal figure</strong><span>Overdue promise</span></button>
+      <button aria-pressed="false"><b>Harbor</b><strong>Inbox routing</strong><span>Setup question</span></button>
+      <button aria-pressed="false"><b>Harbor</b><strong>Chat follow-up</strong><span>Possible duplicate</span></button>
+    </div>
+    <div class="letter-box mail-body">
+      <small id="mail-author">Birch</small><h3 id="mail-topic">Renewal figure</h3>
+      <blockquote id="question" aria-live="polite"></blockquote>
+      <div id="editor" hidden>
+        <label>Your reply<textarea id="reply" rows="5"></textarea></label>
+        <div class="draft-status"><span id="review" role="status"></span><button id="discard">Discard draft</button></div>
       </div>
-      <div class="instrument">
-        <div class="bar"><strong>Daily capacity</strong><button class="small" id="reset">Reset</button></div>
-        <div class="controls">
-          <label>Replies waiting <output for="inbox" id="replies"></output><input type="range" min="0" max="30" value="12" id="inbox" aria-label="Replies waiting"></label>
-          <label>Meetings <output for="meetings" id="booked"></output><input type="range" min="0" max="6" step=".5" value="2.5" id="meetings" aria-label="Meeting hours"></label>
-          <label>Work budget <output for="budget" id="cap"></output><input type="range" min="3" max="7" step=".5" value="5" id="budget" aria-label="Daily work budget in hours"></label>
+    </div>
+    <div class="letter-box notes-box">
+      <small>✦ Dobot field notes</small>
+      <p id="evidence"></p>
+      <div class="dz-actions"><button class="tour-btn" id="suggest">Draft in my voice</button><button id="write" class="tour-btn">Write my own</button></div>
+      <p class="mail-foot">Sample replies only. I send the final version in the support platform.</p>
+    </div>
+  </div>
+</div>
+
+      <details class="tour-story"><summary>What did I promise?</summary><div><p>“I’ll get back to you on Friday” is an easy thing to write on a Tuesday. I built the Mailbox to put that promise back in front of me when Friday comes.</p>
+        <p>Dobot flags overdue promises, repeat messages and possible duplicates. I can ask for a draft in my voice, edit it and send it from the original thread.</p>
+          <p>I count every new issue and every thread waiting on me. Even a likely duplicate stays visible. Dobot can suggest that I leave it alone, but only a status change in the support inbox takes it out of the count.</p>
+          <p>Drafts are optional. My real setup uses the conversation, account history and lessons I’ve saved. These examples use prewritten replies and stay in this page.</p>
+        </div></details>
+    </div>
+    <div role="tabpanel" id="releases" aria-labelledby="tab-releases" class="tour" hidden>
+      <ol class="dz-route" aria-label="Tools in this workflow"><li><i class="tool-slack"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v6m5-1h6m-5 5v6m-5-5H4M4 9h.1M15 4h.1M20 15h.1M9 20h.1" stroke-width="3.4"/></svg></i><div><b>Slack</b><span>New releases</span></div></li>
+<li><i class="tool-support"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 8-13 8 13H4Zm4-6h8M6 14h12M5 20h14"/></svg></i><div><b>Support platform</b><span>Feature requests</span></div></li>
+<li><i class="tool-posthog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v14h18L3 5Zm0 5 11 9m-11-4 5 4M8 4l12 10M12 3l6 5"/></svg></i><div><b>PostHog</b><span>Usage check</span></div></li>
+<li><i class="tool-donzone"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 7 5 5-5 5m7 0h6" stroke-width="2.5"/></svg></i><div><b>Don Zone</b><span>Who to contact</span></div></li></ol>
+      <div class="screen feature-match">
+  <div class="screen-top">
+    <svg class="beacon" viewBox="0 0 58 56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 44 29 5l27 39H2Z M13 39l16-23 16 23H13Z M24 34l5-7 5 7Z"/><path stroke="#ff398f" d="M9 50h40M0 31h16m26 0h16"/></svg>
+    <div><small>Feature matcher</small><h3>Releases</h3></div>
+    <button class="tour-btn" id="reset-release">Reset</button>
+  </div>
+  <div class="mission-grid">
+    <div class="launch-box">
+      <label><small>Shipped in Slack</small><select id="launch"><option>Scheduled exports</option><option>Shared inbox views</option></select></label>
+      <p>Who asked for this, and who’s already using it? I check before I write to anyone.</p>
+      <button class="tour-btn" id="usage">Check usage</button>
+    </div>
+    <div class="roster">
+      <small id="matches-label"></small><h3 id="launch-name"></h3>
+      <ul class="dz-list" id="matches" aria-label="Matching requests"></ul>
+      <div id="outreach" role="status"></div>
+    </div>
+  </div>
+</div>
+
+      <details class="tour-story"><summary>Who asked for this?</summary><div><p>Someone asks for a feature in March. It ships in September. Six months later, how do I find the person I promised to tell?</p>
+        <p>I match launches in Slack to the original support requests. Then I check PostHog. If they’ve already found it, I’d rather ask how it’s going.</p>
+          <p>The Don Zone reads launch posts and customer requests through MCP connections to Slack and the support inbox. A separate PostHog query checks usage by account. If I can’t match the data, I check the account myself.</p>
+        </div></details>
+    </div>
+    <div role="tabpanel" id="renewals" aria-labelledby="tab-renewals" class="tour" hidden>
+      <ol class="dz-route" aria-label="Tools in this workflow"><li><i class="tool-donzone"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 7 5 5-5 5m7 0h6" stroke-width="2.5"/></svg></i><div><b>Don Zone</b><span>Renewal window</span></div></li>
+<li><i class="tool-support"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 8-13 8 13H4Zm4-6h8M6 14h12M5 20h14"/></svg></i><div><b>Support platform</b><span>Account history</span></div></li>
+<li><i class="tool-claude"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(0 12 12)" d="M12 12V2"/><path transform="rotate(30 12 12)" d="M12 12V3"/><path transform="rotate(60 12 12)" d="M12 12V4"/><path transform="rotate(90 12 12)" d="M12 12V2"/><path transform="rotate(120 12 12)" d="M12 12V3"/><path transform="rotate(150 12 12)" d="M12 12V4"/><path transform="rotate(180 12 12)" d="M12 12V2"/><path transform="rotate(210 12 12)" d="M12 12V3"/><path transform="rotate(240 12 12)" d="M12 12V4"/><path transform="rotate(270 12 12)" d="M12 12V2"/><path transform="rotate(300 12 12)" d="M12 12V3"/><path transform="rotate(330 12 12)" d="M12 12V4"/></svg></i><div><b>Claude</b><span>Write the recap</span></div></li>
+<li><i class="tool-customerio"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17a9 9 0 1 1 18 0H3ZM6 11h12M4 14h16M9 8h6M5 20h14"/></svg></i><div><b>Customer.io</b><span>Review draft</span></div></li></ol>
+      <div class="screen sequencer">
+  <div class="screen-top">
+    <svg aria-hidden="true" viewBox="0 0 80 56" fill="none" stroke="currentColor" stroke-width="2.1"><ellipse cx="40" cy="28" rx="37" ry="23"/><ellipse cx="28" cy="28" rx="13" ry="22" transform="rotate(31 28 28)"/><ellipse cx="36" cy="28" rx="13" ry="22" transform="rotate(31 36 28)"/><ellipse cx="44" cy="28" rx="13" ry="22" transform="rotate(31 44 28)"/><ellipse cx="52" cy="28" rx="13" ry="22" transform="rotate(31 52 28)"/></svg>
+    <div class="rn-brand"><small>Accounts division</small><h3>Renewal Sequencer</h3></div>
+    <div class="rn-count"><small>Draft coverage <b id="coverage"></b></small><div id="segments"></div></div>
+    <div id="windows" role="group" aria-label="Renewal window">
+      <button aria-pressed="false" value="30">30d</button><button aria-pressed="true" value="60">60d</button><button aria-pressed="false" value="90">90d</button>
+    </div>
+  </div>
+  <div class="rn-board">
+    <div class="rn-files">
+      <div class="rn-strip"><small>Account files</small><span id="due"></span></div>
+      <div id="directory" role="group" aria-label="Select a renewal"></div>
+      <span id="file-detail"></span>
+    </div>
+    <div class="rn-view">
+      <div class="rn-strip"><small id="view-title">Customer.io draft</small><button id="expand" class="tour-btn">Open full email <span aria-hidden="true">↗</span></button></div>
+      <div id="recap-mini"></div>
+      <div id="review-box" hidden>
+        <small id="review-title"></small>
+        <h3 id="gate-title"></h3>
+        <p id="gate" role="status"></p>
+        <div id="pricing">
+          <button class="tour-btn" id="inspect" aria-expanded="false" aria-controls="contract">Check pricing</button>
+          <div id="contract" hidden><p id="amount-line"></p>
+            <label><input id="confirmed" type="checkbox">I checked this against Salesbricks</label>
+            <button class="tour-btn" id="prepare" disabled>Preview sample recap</button>
+          </div>
         </div>
-        <div class="meter" aria-hidden="true"><b></b><b></b><b></b></div>
-        <div class="result" aria-live="polite" id="capacity"></div>
-        <div class="queue" id="queue"></div>
-      </div>
-    </div>
-    <div class="panel" role="tabpanel" aria-labelledby="tab-dobot" id="dobot" hidden>
-      <div class="story">
-        <h3>A second pair of eyes.</h3>
-        <p>Dobot reads the thread, checks what I’ve promised, and drafts a reply in my voice. It also tells me what I still need to verify before I hit send.</p>
-        <p>Pick a sample ticket and review the evidence. You can change the draft here without sending anything.</p>
-        <details><summary>How Dobot learns my voice</summary><p>I started with replies I’d written. When I correct a draft, I save the lesson so a stale help article doesn’t bring the same mistake back into tomorrow’s queue.</p></details>
-      </div>
-      <div class="instrument">
-        <div class="bar"><strong>Dobot</strong><span>Fictional tickets</span></div>
-        <label class="selectbox">Customer question<select id="ticket"><option>Feature rollout</option><option>Trial extension</option><option>Billing follow-up</option></select></label>
-        <blockquote id="question"></blockquote>
-        <div id="evidence"></div><label class="check"><input type="checkbox" id="verified"><span id="confirm"></span></label>
-        <label class="draft">Suggested reply<textarea rows="4" id="reply"></textarea></label>
-        <div class="bar bottom"><span id="review" role="status"></span><button class="small" id="restore">Reset draft</button></div>
-      </div>
-    </div>
-    <div class="panel" role="tabpanel" aria-labelledby="tab-mcp" id="mcp" hidden>
-      <div class="story">
-        <h3>One account, many signals.</h3>
-        <p>I built the Don Zone in React and Express, with four Model Context Protocol (MCP) servers connecting Claude to the tools I use every day.</p>
-        <p>Here’s how a single question moves through the stack. Pick a workflow to see the evidence, the decision and where I step in.</p>
-        <details><summary>How I check the numbers</summary><p>Code calculates the metrics before Claude writes a summary. I compare every count and timestamp in the draft against the original values. A mismatch stops the update for review.</p></details>
-      </div>
-      <div class="instrument"><div class="bar"><strong>Workflow explorer</strong><span>Sample data</span></div>
-        <label class="selectbox">What should I check?<select id="flow"><option>Is this team ready to expand?</option><option>Who needs onboarding help?</option><option>Can I send this renewal recap?</option><option>Should this account graduate?</option></select></label>
-        <ol class="steps" id="steps" aria-live="polite"></ol>
-      </div>
-    </div>
-    <div class="panel" role="tabpanel" aria-labelledby="tab-activation" id="activation" hidden>
-      <div class="story">
-        <h3>Past the first click.</h3>
-        <p>Switching on an AI feature takes a second. The harder part is getting a team to use it often enough to change how they work.</p>
-        <p>I track repeat usage over two weeks. A practitioner might need help getting started. Their champion needs evidence that the team is getting something back.</p>
-        <details><summary>What counts as activation?</summary><p>I separate enabling the feature (T1) from working it into everyday use (T2). For the rollout in this example, I look for adoption across 10–20% of eligible work, then compare like-for-like business hours before and after the trial.</p></details>
-      </div>
-      <div class="instrument"><div class="bar"><strong>Customer.io draft</strong><button class="small" id="payload">View JSON</button></div>
-        <div id="email"><div class="fine">Sample beta recap · Acme AI</div><h4>Your first three weeks with agents</h4>
-        <p>With the same 15 teammates replying, you handled 18% more tickets per week. Your customers got a first reply 30% faster.</p>
-        <table><thead><tr><th>Metric</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Median first reply</td><td>15.2 min</td><td>10.6 min</td></tr><tr><td>Median second reply</td><td>17.3 min</td><td>13.1 min</td></tr><tr><td>Weekly tickets</td><td>186</td><td>220</td></tr></tbody></table><div class="fine">Three weeks before and after launch, business hours only. Draft held for review.</div></div>
-        <pre id="json" hidden></pre>
       </div>
     </div>
   </div>
+</div>
+
+      <details class="tour-story"><summary>Should I send a recap?</summary><div><p>A year in review is a nice email to get. It’s a fairly dreadful one to get the day after you’ve asked to cancel.</p>
+        <p>I check account health and cancellation signals before I start. If a recap makes sense, I check the contract in Salesbricks and look for a draft in Customer.io.</p>
+          <p>The Renewals tab shows me what’s due in the next 30, 60 or 90 days. It links to existing drafts. For a new one, I open a brief in Claude Code. Only pricing I’ve checked goes into that brief. I review the resulting draft in Customer.io.</p>
+        </div></details>
+    </div>
+</div>
+<dialog id="recap-modal" aria-labelledby="email-title">
+  <div class="viewer-controls"><span id="email-title">Customer.io · Sample draft</span><button id="close-email" autofocus>Close ×</button></div>
+  <div id="recap-full"></div>
+</dialog>
+
 </section>
 <section id="writing" class="soft"><div class="wrap block">
   <div class="sectionhead"><h2>How I think<span class="period">.</span></h2><a class="small" href="blog/index.html">All blog posts</a></div>
@@ -158,5 +282,5 @@
 </main>
 <footer><div class="wrap"><span>Dónal Woods</span><a href="blog/index.html">Read the blog</a><a href="#overview">Back to top</a></div></footer>
 <script src="shared.js?v=shades2"></script>
-<script src="app.js"></script>
+<script src="app.js?v=tour2"></script>
 </body></html>
