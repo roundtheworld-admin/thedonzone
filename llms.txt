@@ -27,6 +27,7 @@ The Dón Zone is the system he built to run the book: it pulls the support queue
 
 ## Writing
 
+- I am no developer. I built it anyway. (how he built the Dón Zone): https://thedonzone.com/blog/how-i-built-the-don-zone/
 - The Scaled Graduation Paradox: https://thedonzone.com/blog/scaled-graduation-paradox/
 - The Annualization Trap: https://thedonzone.com/blog/annualization-trap/
 - All posts: https://thedonzone.com/blog/
