@@ -513,3 +513,13 @@ $('#print').onclick=()=>window.print();
   desk.hidden=false;
   refresh();
 })();
+(()=>{ // Hero name pronunciation: clicking Dónal's name plays the clip of it said aloud.
+  const btn=document.getElementById('name-say');
+  const clip=document.getElementById('name-audio');
+  if(!btn||!clip)return;
+  btn.addEventListener('click',()=>{
+    clip.currentTime=0;
+    const played=clip.play();
+    if(played)played.catch(()=>{});
+  });
+})();

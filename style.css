@@ -31,6 +31,12 @@ h1,h2,h3,h4,.essay strong{font-weight:660;text-wrap:balance}
 h1{font-size:clamp(3.75rem,6.6vw,5.5rem);letter-spacing:-.044em;line-height:1.015;margin-left:-.04em;white-space:nowrap}
 h1 span{display:inline-block;color:var(--blue);background:linear-gradient(112deg,#0055db,#067cf0 58%,#22a8fb);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;padding-right:.05em;padding-bottom:.05em}
 .hero p{font-size:clamp(1.18rem,1.65vw,1.43rem);line-height:1.4;color:var(--secondary);font-weight:430;letter-spacing:-.024em;max-width:21em;margin-top:23px;text-wrap:pretty}
+.name-say{font:inherit;color:inherit;font-weight:560;letter-spacing:inherit;background:none;border:0;border-bottom:1px dotted var(--muted);padding:0;margin:0;cursor:pointer;display:inline-flex;align-items:center;gap:.18em}
+.name-say:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.name-say:focus-visible{outline:2px solid var(--action);outline-offset:3px;border-radius:4px}
+.name-say-icon{flex:none;opacity:.6}
+.name-say:hover .name-say-icon{opacity:1}
+.name-phonetic{color:var(--muted);font-size:.82em;white-space:nowrap}
 .proof{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--soft);border-radius:18px;padding:16px 20px;margin-top:30px;font-weight:650;letter-spacing:-.018em;font-size:1.02rem}
 .proof i{font-style:normal;color:var(--muted)}
 .previously{padding-block:0 clamp(48px,5vw,72px);text-align:center}
