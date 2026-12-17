@@ -25,4 +25,4 @@ The part I like is how little the model gets to decide. The calendar and the pro
 
 If I am checking tickets on a day off because I am curious, fine. Make fun of me. If I am checking because nobody else knows what I promised a customer on Thursday, that is a different problem, and it is mine.
 
-That is why the queues in the Don Zone keep track of open promises and next steps. I want the person covering for me to have everything they need, including the confidence to tell me to go back to the beach.
+That is why the queues in the Dón Zone keep track of open promises and next steps. I want the person covering for me to have everything they need, including the confidence to tell me to go back to the beach.

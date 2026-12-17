@@ -8,7 +8,9 @@ function selectPanel(tab, updateLink=false){
   tabs.forEach(t=>{
     const active=t===tab;
     t.setAttribute('aria-selected',active);t.tabIndex=active?0:-1;
-    document.getElementById(t.getAttribute('aria-controls')).hidden=!active;
+    const id=t.getAttribute('aria-controls');
+    document.getElementById(id).hidden=!active;
+    document.getElementById('intro-'+id).setAttribute('aria-hidden',!active);
   });
 }
 tabs.forEach((t,index)=>{
@@ -20,12 +22,12 @@ tabs.forEach((t,index)=>{
   };
 });
 $('#try').onclick=e=>{
-  e.preventDefault();selectPanel($('#tab-dobot'),true);
-  $('#tab-dobot').focus({preventScroll:true});$('#system-title').scrollIntoView();
+  e.preventDefault();selectPanel($('#tab-renewals'),true);
+  $('#tab-renewals').focus({preventScroll:true});$('#system-title').scrollIntoView();
 };
 function readHash(){
   const route=location.hash.slice(1);
-  const panel=['activation','mcp'].includes(route)?'releases':route;
+  const panel=({quests:'cases',rounds:'cases',dobot:'renewals',releases:'hot',activation:'cases',mcp:'renewals','hot-accounts':'hot','move-out-of-scaled':'transition'})[route] || route;
   const tab=tabs.find(t=>t.getAttribute('aria-controls')===panel);
   if(tab){selectPanel(tab);$('#system-title').scrollIntoView({behavior:'instant'})}
 }
@@ -40,146 +42,6 @@ all('.samples a').forEach(a=>a.addEventListener('click',e=>{
   if(location.hash!==a.hash)history.pushState(null,'',a.hash);
   tab.focus({preventScroll:true});$('#system-title').scrollIntoView();
 }));
-
-// Fictional fixtures only. Nothing in these walkthroughs calls a customer system.
-const rounds = [
-  ['Answer a teammate', 'Urgent Slack request about a handoff', 8],
-  ['Offer Harbor an onboarding call', 'Day 26 · 5 issues in 10 days', 20],
-  ['Write a personal note to Kite', 'Day 42 · 16 days quiet after a nudge · no open issues', 2],
-  ['Prepare for Ferry’s renewal call', '24 days left · cancellation request', 30]
-];
-let waiting = 12;
-function plan() {
-  const free = $('#meeting').checked ? 120 : 180;
-  const limit = Math.min(150, free);
-  const replies = waiting * 8;
-  const remaining = Math.max(0, limit - replies);
-  let left = remaining, selected = 0;
-  put('#reply-count', waiting + (waiting === 1 ? ' reply' : ' replies') + ' waiting');
-  put('#reply-cost',free+' min free on calendar · 150 min cap');
-  put('#limit-line',limit+' min available − '+replies+' min for replies');
-  $('#less').disabled = waiting === 0;
-  $('#more').disabled = waiting === 30;
-  const items = rounds.map(([action,reason,cost]) => {
-    const fits = cost <= left;
-    if (fits) { left -= cost; selected++; }
-    const li = document.createElement('li');
-    li.className = fits ? 'included' : 'deferred';
-    li.innerHTML = '<div><b>'+action+'</b><span>'+reason+'</span></div><div class="dz-time"><b>'+cost+' min</b><span>'+(fits?'Today':'Deferred')+'</span></div>';
-    return li;
-  });
-  $('#hand').replaceChildren(...items);
-  const used = Math.min(replies,limit);
-  all('.dz-budget i').forEach((bar,i) => bar.style.width = 100 * [used,remaining-left,left][i] / limit + '%');
-  const result = replies > limit ? (replies-limit)+' min over budget on replies alone' :
-    remaining+' min for rounds · '+selected+' of '+rounds.length+' fit';
-  put('#plan-status',result);
-  put('#hand-count',String(selected).padStart(2,'0')+' / 04');
-}
-$('#less').onclick = () => { waiting--; plan(); };
-$('#more').onclick = () => { waiting++; plan(); };
-$('#meeting').onchange = plan;
-$('#reset').onclick = () => { waiting = 12; $('#meeting').checked = false; plan(); };
-plan();
-
-// Suggestions are requested explicitly. Keep a separate editable draft per thread.
-const threads = [
-  {
-    question:'“Any word on the renewal figure? I need it for our budget.”',
-    context:'Waiting on me · I promised an update on Friday. It’s Monday, they’ve followed up and I still need to verify the price.',
-    suggestion:'I said I’d have this for you on Friday and I missed that. Sorry. I’m checking the discount on your agreement before I give you a figure for the budget.'
-  },
-  {
-    question:'“We’ve got three inboxes and everything’s landing in the same one. Could you help us untangle it?”',
-    context:'New · Fifth setup issue in ten days. The other four were also about routing. I’d offer a call.',
-    suggestion:'Could we take 20 minutes and walk through one of those messages together? If you send me an example and the inbox it should have landed in, I’ll trace it before we meet.'
-  },
-  {
-    question:'“I’ve just sent this in chat too. All three inboxes are going to the same place.”',
-    context:'New · Likely duplicate of Harbor’s chat. I’d check the original thread before replying. It stays in the queue until the status changes.',
-    suggestion:'I saw your message in chat too. I’ll keep the examples and next steps together over there so you only have to follow one thread.'
-  }
-];
-let threadIndex=0;
-const thread = () => threads[threadIndex];
-function showMail() {
-  const t = thread(), editing = t.draft !== undefined;
-  put('#question', t.question);
-  put('#evidence', t.context);
-  $('#editor').hidden = !editing;
-  $('#dobot .dz-actions').hidden = editing;
-  $('#reply').value = t.draft ?? '';
-  put('#review',t.status || '');
-}
-function startReply(suggest) {
-  thread().draft = suggest ? thread().suggestion : '';
-  thread().status = suggest ? 'Sample draft · edit before sending' : 'Local draft only';
-  showMail();
-  $('#reply').focus({preventScroll:true});
-}
-const letters=all('#ticket button');
-letters.forEach((button,i)=>button.onclick=()=>{
-  threadIndex=i;
-  letters.forEach((letter,j)=>letter.setAttribute('aria-pressed',i===j));
-  put('#mail-topic',button.querySelector('strong').textContent);
-  put('#mail-author',button.querySelector('b').textContent);
-  showMail();
-});
-$('#suggest').onclick = () => startReply(true);
-$('#write').onclick = () => startReply(false);
-$('#reply').oninput = e => {
-  thread().draft = e.target.value;
-  thread().status = 'Edited here · nothing sent';
-  put('#review',thread().status);
-};
-$('#discard').onclick = () => {
-  delete thread().draft;
-  delete thread().status;
-  showMail();
-  $('#suggest').focus({preventScroll:true});
-};
-showMail();
-
-const launches = [
-  [
-    ['Birch','A weekly CSV for the finance team','unseen'],
-    ['Kite','A Monday report without a manual download','active'],
-    ['Vale','A scheduled export for each inbox','unknown']
-  ],
-  [
-    ['Harbor','One shared view for the weekend shift','active'],
-    ['Vale','A saved queue for new starters','unseen'],
-    ['Alder','A team view of overdue replies','active']
-  ]
-];
-function showLaunch(checked) {
-  put('#launch-name',$('#launch').selectedOptions[0].textContent);
-  const requests = launches[$('#launch').selectedIndex];
-  const labels = {unseen:'No use seen', active:'Already using', unknown:'Unknown'};
-  put('#matches-label',requests.length+' matching support requests');
-  $('#matches').replaceChildren(...requests.map(([name,reason,state]) => {
-    const li=document.createElement('li');
-    li.innerHTML='<div><b>'+name+'</b><span>'+reason+'</span></div>';
-    if (checked) {
-      const tag = document.createElement('strong');
-      tag.className = 'dz-tag '+state;
-      tag.textContent = labels[state];
-      li.append(tag);
-    }
-    return li;
-  }));
-  $('#usage').setAttribute('aria-expanded',String(checked));
-  put('#usage',checked ? 'Hide usage' : 'Check usage');
-  const name = requests.find(r=>r[2]==='unseen')[0];
-  const followUp = $('#launch').selectedIndex===0 ?
-    'I’d show '+name+' how to schedule the finance export. I’d check Vale’s data before assuming they haven’t tried it.' :
-    'I’d send '+name+' the setup steps for new starters and ask the two teams already using views for feedback.';
-  put('#outreach',checked?followUp:'');
-}
-$('#launch').onchange = () => showLaunch(false);
-$('#usage').onclick = () => showLaunch($('#usage').getAttribute('aria-expanded') !== 'true');
-$('#reset-release').onclick = () => showLaunch(false);
-showLaunch(false);
 
 // A fictional snapshot on 16 December 2026. No requests leave the page.
 const renewals = [
@@ -315,9 +177,251 @@ viewer.addEventListener('click',e=>{
 displayFiles();
 
 $('#print').onclick=()=>window.print();
-function signal(){
-  const n=+$('#events').value, planned=$('#planned').checked;
-  put('#amount',n.toLocaleString('en-US'));
-  put('#decision',n>=80000?'No urgent call. Usage is near or above the usual range. Check whether the key events still look right.':planned?'Check the migration window first. Confirm the expected restart time and set a reminder to verify recovery.':n===0?'Reach out now. Check delivery logs and ask the technical owner whether the deployment changed.':'Investigate the drop. Compare event sources before calling so you can tell the customer which integration went quiet.');
-}
-$('#events').oninput=$('#planned').onchange=signal;signal();
+
+// All data and actions in these examples stay in this page.
+(() => {
+  // Browsers may treat adjacent file:// resources as cross-origin downloads.
+  if(location.protocol==='file:'){
+    $('#cases a[download]').href='data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL0NvdXJpZXItQm9sZCAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjIgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago0IDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YzIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNSAwIG9iago8PAovQ29udGVudHMgOSAwIFIgL01lZGlhQm94IFsgMCAwIDYxMiA3OTIgXSAvUGFyZW50IDggMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyA4IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKNyAwIG9iago8PAovQXV0aG9yIChEXDM2M25hbCBXb29kcykgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MTIxNjE5MDAxMi0wOCcwMCcpIC9DcmVhdG9yIChhbm9ueW1vdXMpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MTIxNjE5MDAxMi0wOCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0ICh1bnNwZWNpZmllZCkgL1RpdGxlIChKdW5pcGVyIExhYnMgfCBBY2NvdW50IHJldmlldyB8IDIgRGVjZW1iZXIgMjAyNikgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNSAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjkgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMzg0MQo+PgpzdHJlYW0KR2F0bT8/JCJhWSg0R3FcXnVLPTFYLTM2I1RyM2o9MzhKXTNcPEVrXFFiRmslRC8wTjk/Omg7aElwXnRBPlg9YXFWSiJIJ2tUJCNrbWJ0ajchIVRYMEM9OWo0NUpwWygqdUYzdFwjakRRPjI2KC1jRSgyU1dmK2pMWFFkRFVYZFYrZ2hqQ3NDW0laJEw4U3JDbDJKOCQ3RkptXSY/MFZWRiRFR28+Uj07PEwlQnBhPClOUyY1UUNpXzw3RTRtU1NEQmFsSSE3SmlOVXBKV2ZwaVpIQygzZippajxHPl1LIjAmUU4jVFkoMlFuLE4qPD01NUwqV05eQUA2cTZASEI9Y2IjKjIuZkspREhvLCQ/XFRrNXVVVXUjVWBJSEZ0M3VCLmYvSCphKE4mIU9hWV9Wak4wY0dnJUlYXXFObVlAcFU+XmtPWEYwcitiaio3cjZWcFhAXSVwTzBATjslPGdnWWs/IUwyNDE9PEkhMGBhN1pbbVdPVWFOZWAvQF1uXClMVCsjaUlzNDBJK19mVmtXTU8uNio9PjJHOkdzJE1TLTpyaFwlcyc5RVI7ck1VIkojTEUialpfKVJqdTJKNyk3T0AxMmxQUXRZN3U4bT84KSZqL2k9TjFZMEM7T21wUyo/OSpuQi5GKXRyPzg+VCkkWmVjZ19fSjBMLGBfLjhTQygqM0tbVUUzSE9KbCNZTlImUStbM20zKXA7RV0wKUhoRkE4WGlLKmFMXDtaWlBuSGFOUF1HI1V0cDVUbisvYStKbSIoYWNaajBhPEsyUSJVdFRvcVBARyI2MiUkQyhaP0ZBUDcmTzlEWC0nZWc6NzlZUl0hc1g9ZkFtZCQ3I2YmdVM/Q1wrRzArSUFcTGBpTUNSYScoPFs2cSkyVSNuRSZpQyNzRUplcWsyIWMrM1tUcGtzQygsTDA5LGsnTCRwNWBCQDktbSJXKTZaVlBJNy91MEtSYz5aUGx0LnFCPDBgPVZuSlM8YiU1aTstOGgsWzxwOlIzR2dkQyJnVz1ENlk4M10vbyY7KmBaUy1SWVNubSlgczMhMC9paElQYjV0aFkmUlFGTDtoOyRuTGBbJyZUWU1bSVVUYlhhQ0giLmUyai4rV1xMYGlNPk9kdGk1OEQ4TlhTQlc7JWdpXlgyJSRDKFA0bUpoSFdAXCpzIkxLLm4vM2xyXVcqXlVMdV5fQnBbS3NCTSZNKXUzKkE/IVd0OmlpKyhkQzlHLkozUGVdPj5zSV5YVkcrKExEMjstOGgsWzxwOlIzR2dkQyJnVzxfJiIxdGhdKGdgX0hsakc/T0psI1lOS15kIV1vKDJgVmpfWzArRFdwcS8mUWZjT0VESDJLNCxpOShhTmkxPG9bYFhGS10ucWFmNDYoKDxHNDNwcl1uNyQ9bUZDcipcMV8iVTlmJUwiLy5jXTlSYG44a3B1JFpHPFBJSHRDdSwiX1IvXSNLbzpaME0nXEFYTiZCOVNfVThARXA+V04iZ1c7IV4yaVM8IWExaic1PC9AJkpPLSMiQDVVZzMwKSlCMFMzInIsSlpRTnU/WmtfNSFhL1NQSWQjRGgiVTlmJUwiNDh1ZGhkL1E/ZUNwPzJkKk5dSCInUVZpSF9fPzxiKCZEP0o5WChBKUlzYGldVSo2YHUkKDonTlg4Y1UxbSlQWVZhTllYLSNqIkNzQiVOKDwhUG5rTG9oT0sxKF45QzdIRiNNZUw0QWJMbkQtN0ZPKjxYQDx1RGUlT3BZcllVOFVOUF1GWD84VHBjKGZtckAzSTpxOEJIbjlKQ24xVzFPSElzMS9wVyI2VS4vUUs0dGk/T0RbXC4hMW47NVw9Z1NuTz1naChWL0JDSEovWE8sYytBbm88KVA3Z19qW1FWPzdFYUA3MFQtXFM9Z2goVj1nWEZNRWxlW3QmaUMjc25TLUIvRG1xXW1bcChWZzElNiY2RDdsbCduOyxfTz1jR19BN1VcLzwwOkhKYFFoT1c8WC0jaiJiZVU7TCguPCMsZUpLUUgnTlg1c2Q5XTQ2KDBmJ2pKTG03JSMlZmB1K0RTZnFgWlMtUllTcyxMbUlJRUFsZ2gyVEFpMGNWai8lYDoyJFArYTAidGldKitQKS87LThoKE1eRWRtR3JtRlwpSGVuXlNscSUoTGI3LF1GY0oxSWUwcUU8JCk1K2hRN1RKN11gTT1uUShELTwvO1BuLVojdSddOENUJmhgb2ZlPmlkdFNiTWpndFIrSCYtZStpRGtbTzlITE5eIz4raihhTmkxPGIkVTJxdEJJdF1Walo0QEo9IWxSSylSP1wrQCEoclRTM3FoL0NxdHMwQ0E2KnBwZVkuZWdBR0NcbVx1MmAkaHRSPiVQND5PSnUwXERNMTk/aVF0PkZWSmg4WyNfcVJJSXVXLWA7dC9aYTM+YUM4V2QxbmU/QkAqV1NzSmVrJFFgYDBDIiM9WS9dZSZEPi88Z3FrZDlzS11MZHVHVV8rKnFcaiFBLFdDPzUiSEhgWnJwJy5iRypJaVkkW1l1YiVDQVJkWiRsJydYQUxZaStLU0w0aWdLMUlQXVZFYCwnPzNabTFPdWQsOCNnUz51MWVtL29YU2lTYjs1RVxvNlFVVF1DMmRhXSNYJUI4RiExT04jL2w9bSZaYjMsRyhbVFFSNTNsMklOMzRxM0daSiNPVyhXNWtVdGdhTzN0QERGIkJgM1lJL0p0cFU0cUI2KnEhX0VEOiZUMDI2T3JpMTloN0hIQldVSCpGcCZjXGU/Zl1MTnJlZCJoQyQsJlc8ImFIa3A+ck1TUShebmdfMCtzWFkhXWVnNlFQWzVFdWpgTWxkM0kqWytIOyNMP2pyNVxjcldNIiVFPFc+M2UwWEtha2hRZE0zOXJCRlUhPkBNJGAhRiciVUZca2M0YmYhYCpTTFpyU0w7aiNXZjtBLmciVyRKPllQc2pabzZlWlhuRnQmOWZDWmhlRyFMLHVeUCthLz4zM1VhRjE5TkBSPUhYQVA5OU8xSTZWNkZPLWpeciY4SjonSCtObChRPypQWlZxXW1LOE5CO1BbazRWVWFzLHJPWTJwV2VkYksjZSwzPFchLGY6R1dlIz9WVTQxNnImRy9rUEpnLSxDaW9nKXBgZjcoYEZwJmUwMTpkTTM5ckN1JykmTHVtUiovJzs+V1ZeWTFyNUMjaS1vMjpgbldVSWtsTzJjbF5lJHRoTlNGcTJHPkNPKDpnMktXQmxhUzJlPytaPz5pM2RXLGtRIjUsYlN0QC1iWWpLaDx0REZ0UWMpLWQ0P1VoKWgvWmhxSlNwQEpSWFIyTWVkW3QhPTpRcmg1by9jTThQK2xXMiVcNyI6SyVrI29qSzpgP1c3VzBRWlQ7IlAmPkVJVWclK1VsI2I7NDFJWWNEX3EpVWFtTkdqdEdRO0ZoIiVESjQmXUZILDwmdWtnT0xycWxfcScqPS1eSDpCTWo2SGs1IyJLLkJlWHV0VWNWRkJJJ0wzWVFXMW83XVhWMTwoTywyJ2BTTEIiRU1pbz8jVmIiQ0NMQj9gKVMpbjlxXWM8JksiSllHanFTZFE9QzYwaCIhJChYYExVKkBETXVJc2xUUm0vQ145Tlc5VjRJQjdIIWBJK2BUMDdMaGxWOW1WSDRhZGw0XiY3QFltWkZ1bmpXOTMnLk0raVw0WkZHN0RNKG00T1orVVtcSVJtVFZMO0s6b1gjPDZtcmY2MVVgR1slOTo9bmJLOyFaVVZWWHBGQzViO3VCSlJqIiRWNTRwKj8+MXFrOS51YyhlWCJqKzM6PjBmaWBdc1hTRHFUNnAjWFQiPDFIQzNRJzpgdCsoP1FKMz9DdVRMJHVGPjtpITBXTEshMD0qcEc2WlJxXEhUV1tqJ09qITdrUyprcjJDcjQsZklaOmtaZDg6ImliaiNFSFU9XEs+Zz09VHQxMlopcz4lZF1dUkgnTDo/US4sVCNrcVY9RHBvKmVVa1ZsVEReSG0taztgUHFYK15SUXIwNSMvLnVHLDMjMD9mK0kwW2NhY0dpbSMjUlVNJ2ZOZXQ3YGJXdSIwTkZzRmg6TVJTK1xPMzhRWFRtKmlzbyVTYkAocmg/VT9KUSNFY0lBPzZbOUBJXl50dXFPZ2I4RFMpSzBOV1tEJUZucWYqIzRuSTYjblk/TWFeaC9IOGtyNWM+VUBHJ3NSV0hUJG1BRTZGNFQxI2E5aD1xUEZiMWw7OzVqRllNMUhfXTlFZEtuN2VVQzJhR0plVXRaQkBBYXJyV2UtVF4zImxfTWxadF1eISFFcl5uPVU4J0dRP1JjaG9EcC9vMEcnUmpYZlUlb1FKIyMkWE9qKTBeTlxYJEJYSl44UlRqJk0oaSMzPEgxK05HJTZebU40dWpHRGdMWDMkVC1DR2wiVWtNUC4ycXQ4cyRcaWcjX2osKUAmMWNWIiJLRSheOGckKUZRWTNjbUBbX2ckTTxyTyNwQkojYmJjP241JWJXPD1tUGU6bztqIiNDPFk0JV8zNi9Jc2EvRCUsSFwoXWBlKlZscXFfSG49MUolPCpqMmZYLERrZi1IImg8bl8oYykvK1RvcSghanFXb0o4MiRRNiNRU3JuYkEiV2tjajxjImkmOT5SUmFZQj0qRC9GUzFMR1phQDRha00hSXN1WXVWbVdcUDo3SW0yQmooLCxBSFxjRmErckVdMWpkWCRENFw3NENxK2pZalIxUlxvQ3MtZyQqVFBMPG9bZUlrMVU+WzI4SDEsUS8nPUpuUitlMVA4Y0VNWT90YHU0alNsM0BPQj5ILlpiKlBSYlQ2cClUYmguS1pQcyUqJih1RiRuIWY4NlMjdDNsREtRWl5GcWRAYl0lWFdTXDdXayE4WmxLYS9WPzRKJCoxOWJVXzknazVlaWE6TWAmKlYiPCtUZj8lSERIYWJbLmhaYHI6QUA0XWBwXkFvb1kyTjBAIS40cDxcOWFxJz5iOV9VVCViNVpCYTxSZy4nYVIuM1VkJTQraWJAPUJIP21XKiRbNSlUQDpRTjRDbk9cbGQpYWAyZWJqbjxoSS4qMXA7JTZaXSsxdTMqdSdOZkI0UyFTK01mZFRnIyhKbyc+QkA1MzBHK3BObEF0LlNaVGRzJWJCPWYyYzFqPEdgPUxTYyciWW8jby9+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDEwCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTEyIDAwMDAwIG4gCjAwMDAwMDAyMTkgMDAwMDAgbiAKMDAwMDAwMDMyOSAwMDAwMCBuIAowMDAwMDAwNDQxIDAwMDAwIG4gCjAwMDAwMDA2MzQgMDAwMDAgbiAKMDAwMDAwMDcwMiAwMDAwMCBuIAowMDAwMDAxMDA3IDAwMDAwIG4gCjAwMDAwMDEwNjYgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8YzcxZWNjYWVhZDBiZTE3M2U3ZDM4NzRiOTIxMjExZGY+PGM3MWVjY2FlYWQwYmUxNzNlN2QzODc0YjkyMTIxMWRmPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA3IDAgUgovUm9vdCA2IDAgUgovU2l6ZSAxMAo+PgpzdGFydHhyZWYKNDk5OAolJUVPRgo=';
+  }
+  const work = $('#q-work');
+  let logStep='empty', boardStep='board';
+  const action = (key,text,extra='') => `<button class="tour-btn ${extra}" data-step="${key}">${text}</button>`;
+  function quest(step='board', focus=false){
+    const board=['board','valid','blocked'].includes(step);
+    if(board)boardStep=step;
+    else logStep=step;
+    $('#q-board').setAttribute('aria-pressed',board);
+    $('#q-log').setAttribute('aria-pressed',!board);
+    $('#q-board').classList.toggle('current',board);
+    $('#q-log').classList.toggle('current',!board);
+    if(board){
+      work.innerHTML=`
+        <div class="board-label"><small>Usage decline</small><span>2 Dec · Weekly activity</span></div>
+        <div class="q-row"><i aria-hidden="true">◆</i><div><b>Juniper Labs</b><p>10 → 4 teammates replying</p></div>${action('valid','Validate','check-j')}</div>
+        <div class="q-row"><i aria-hidden="true">♜</i><div><b>Linden Works</b><p>8 → 3 teammates replying</p></div>${action('blocked','Validate','check-l')}</div>
+        <div class="q-result">${step==='valid' ?
+          '<div><b>✓ Juniper Labs qualifies</b><p>Activity fell 60%. No open case found.</p></div>'+action('log','Accept quest','solid') :
+          step==='blocked' ? '<div><b>Linden Works already has a case</b><p>Sam owns it. Try Juniper Labs to avoid duplicating outreach.</p></div>' :
+          '<p>Validate a signal to see if someone’s already helping.</p>'}</div>`;
+      $('.check-j').setAttribute('aria-label','Validate Juniper Labs');
+      $('.check-l').setAttribute('aria-label','Validate Linden Works');
+      if(logStep!=='empty'){
+        $('.check-j').textContent=logStep==='done'?'Done':'In progress';
+        $('.check-j').setAttribute('aria-label','View Juniper Labs in the quest log');
+        $('.check-j').dataset.step=logStep;
+        if(step!=='blocked')$('.q-result').innerHTML='<p>Juniper Labs is in your quest log. Open it to review the case.</p>';
+      }
+    } else if(step==='empty'){
+      work.innerHTML='<div class="board-label"><small>Quest log · 0 cases</small></div><h3>No quests accepted yet</h3><p>Validate Juniper Labs on the board, then accept the quest to start tracking recovery.</p><div class="q-result">'+action('board','Go to board','solid')+'</div>';
+    } else {
+      const later=step!=='log';
+      const done=step==='done';
+      work.innerHTML=`
+        <div class="board-label"><small>${done?'Done':'Accepted'} · Dónal</small><span>${later?'16 Dec':'2 Dec'} · Quest log</span></div>
+        <h3>Juniper Labs</h3>
+        <p>${later?'Eight teammates replied this week. The team lead confirmed that four had regained inbox access.':'Six people stopped replying. Open the account review to see what I’d check with the team lead.'}</p>
+        <div class="q-track">${[['Before',10],['At pick',4],[later?'Now':'Goal',8]].map(([label,value])=>
+        `<div><span>${label} <b>${value}</b></span><i style="--level:${10*value}%"></i></div>`).join('')}</div>
+        <div class="q-result">${done?
+        '<div><b>✓ Quest complete</b><p>Outcome recorded · Signal fixed</p></div>'+action('board','Back to board'):
+        later?'<div><b>✓ Usage recovered to 80%</b><p>Outcome · Signal fixed</p></div>'+action('done','Turn in quest','solid'):
+        '<div><b>Done when 8 of 10 are back</b><p>Check again in two weeks.</p></div>'+action('compare','Check 16 Dec','solid')}</div>`;
+    }
+    if(focus) work.querySelector('.solid, .check-j, button').focus({preventScroll:true});
+  }
+  work.onclick=e=>{
+    const button=e.target.closest('[data-step]');
+    if(button)quest(button.dataset.step,true);
+  };
+  $('#q-board').onclick=()=>quest(boardStep);
+  $('#q-log').onclick=()=>quest(logStep);
+  $('#q-reset').onclick=()=>{logStep='empty';quest()};
+  quest();
+
+  const flags=[
+    {name:'Kite Grove',signal:'$18M Series B',src:'Investor update',arr:'$14,400',
+      reason:'Kite Grove is opening a Dublin support team after its $18M round.',
+      context:'Mae runs support. She asked how to split the queue across time zones.',
+      ask:'Offer to map the Dublin handoff with Mae before the first hires start.'},
+    {name:'Little Coast',signal:'Ones to watch',src:'Industry shortlist',arr:'$9,600',
+      reason:'Little Coast made the industry shortlist just before its first public launch.',
+      context:'Jo is still answering launch questions from a shared inbox.',
+      ask:'Ask Jo who’s covering launch day and offer to set up a backup queue.'},
+    {name:'Field Loom',signal:'$6M seed round',src:'Funding news',arr:'$7,200',
+      reason:'Field Loom raised $6M and is hiring its first support lead.',
+      context:'Lee, the founder, still handles every escalation.',
+      ask:'Offer Lee an onboarding session for the new lead.'}
+  ];
+  let funded=false, pick=flags[0], current=pick;
+  // Each account keeps its own thread and transfer state across tab changes.
+  const states=new Map(flags.map(row=>[row,{replies:[],moved:false}]));
+  function hot(){
+    const rows=flags.filter(row=>!funded || row.signal.startsWith('$'));
+    if(!rows.includes(pick))pick=rows[0];
+    $('#funded').setAttribute('aria-pressed',funded);
+    put('#hot-count',flags.filter(a=>!states.get(a).moved).length+' in flight · limit 5');
+    $('#hot-list').innerHTML=rows.map(row=>`
+      <button data-row="${flags.indexOf(row)}" aria-pressed="${row===pick}">
+        <span><b>${row.name}</b><span>${row.src}</span></span>
+        <em>${states.get(row).moved?'With Sam':row.signal}</em>
+      </button>`).join('');
+    const moved=states.get(pick).moved;
+    $('#hot-preview').innerHTML=`
+      <small>${moved?'Handed to Sam':'Handoff note'}</small><h3>${pick.name}</h3>
+      <p><b>Why now</b> ${pick.reason}</p><p><b>Relationship</b> ${pick.context}</p>
+      <p><b>First conversation</b> ${pick.ask}</p>
+      <button class="tour-btn solid" id="review-move">${moved?'View completed move':'Review in #scaled-transition'} →</button>`;
+    $('#review-move').onclick=()=>{
+      current=pick;
+      transfer();
+      selectPanel($('#tab-transition'),true);
+      $('#tab-transition').focus({preventScroll:true});
+      $('.tabs').scrollIntoView({block:'start'});
+    };
+  }
+  $('#funded').onclick=()=>{funded=!funded;hot()};
+  $('#hot-list').onclick=e=>{
+    const button=e.target.closest('[data-row]');
+    if(!button)return;
+    pick=flags[+button.dataset.row];
+    hot();
+    $('#hot-list [aria-pressed=true]').focus({preventScroll:true});
+  };
+  function transfer(){
+    const {replies,moved}=states.get(current);
+    const last=replies.at(-1);
+    const ready=last==='claim';
+    put('#transfer-name',current.name);
+    const message=(who,text)=>`<div class="sim-chat"><i aria-hidden="true">${who[0]}</i><div><b>${who}</b><p>${text}</p></div></div>`;
+    $('#thread').innerHTML=message('Dónal',current.reason+' '+current.context)+
+      replies.slice(-2).map(r=>message('Sam',r==='claim'?'Assign to me. I’ll take the first call.':'Skip this one. Let’s keep it in scaled for now.')).join('')+
+      (moved?message('Handoff',current.ask):'');
+    $('#replies').hidden=moved;
+    $('#claim').disabled=ready;
+    $('#skip-move').disabled=last==='skip';
+    $('#transfer-card').innerHTML=`
+      <small>Support platform · ${moved?'Completed':ready?'Approved':last?'Declined':'Pending'}</small>
+      <div class="owner-lane ${moved?'moved':''}">
+        <div><b>Dónal</b><span>Scaled</span></div><i aria-hidden="true"></i><div><b>Sam</b><span>Dedicated</span></div>
+      </div>
+      <h3>${moved?'Sam owns this account':ready?'Ready to move':last?'Stays in scaled':'Awaiting approval'}</h3>
+      <p>${moved?'Recorded as a move out of scaled. '+current.arr+' in annual revenue stays with the business.':ready?'Sam claimed the account. Dónal stays the owner until you apply the move.':last?'Sam’s latest reply takes precedence. Dónal keeps the account.':'The account is flagged. Try Sam’s reply to see what unlocks the handoff.'}</p>
+      ${moved?'<button class="tour-btn" id="more-hot">← Back to hot accounts</button>':
+      '<button id="apply-move" class="tour-btn solid" '+(ready?'':'disabled')+'>Apply move →</button>'}`;
+    if(moved){
+      $('#more-hot').onclick=()=>{
+        selectPanel($('#tab-hot'),true);
+        $('#tab-hot').focus({preventScroll:true});
+        $('.tabs').scrollIntoView({block:'start'});
+      };
+    }else{
+      $('#apply-move').onclick=()=>{
+        if(states.get(current).replies.at(-1)!=='claim')return;
+        states.get(current).moved=true;
+        hot();transfer();
+        $('#more-hot').focus({preventScroll:true});
+      };
+    }
+  }
+  for(const [button,reply] of [['#claim','claim'],['#skip-move','skip']]){
+    $(button).onclick=()=>{
+      states.get(current).replies.push(reply);transfer();
+      $(reply==='claim'?'#apply-move':'#claim').focus({preventScroll:true});
+    };
+  }
+  $('#transfer-reset').onclick=()=>{
+    states.set(current,{replies:[],moved:false});hot();transfer();
+  };
+  hot(); transfer();
+})();
+
+// Stagger four interlocking sets of scales across the original text.
+(() => {
+  const word = document.querySelector('.scale-word');
+  if (!word || !CSS.supports('background-clip','text') && !CSS.supports('-webkit-background-clip','text')) return;
+  const label = word.textContent;
+  const order = [[0,3,1,2],[2,1,3,0],[1,2,0,3],[3,0,2,1]];
+  const path = 'M0 0Q8-4 11-12Q14-4 22 0Q19 8 11 12Q3 8 0 0Z';
+  function texture(group,neon) {
+    const palette = neon ? ['#52faca','#24dce9','#68cfff','#a299ff'] : ['#08699c','#087e8c','#1259a0','#188582'];
+    const edge = neon ? '#093f66' : '#082e52';
+    const rim = neon ? '#edffff' : '#76eedc';
+    const cells = [];
+    // Duplicate the border tiles so the staggered rows wrap seamlessly.
+    for (let row=0;row<=4;row++) for (let col=-1;col<4;col++){
+      const x=(col+4)%4, y=row%4;
+      if(order[y][x]!==group) continue;
+      const color=palette[(x+3*y+Math.floor(x/2))%4];
+      cells.push(`<g transform="translate(${22*col+11*(y%2)} ${12*row})">
+        <path d="${path}" fill="${color}" stroke="${edge}" stroke-width="1.3"/>
+        <path d="${path}" fill="url(#light)"/>
+        <path d="M3 1Q6 7 11 10" stroke="${rim}" stroke-opacity=".65" stroke-width="1.4" fill="none"/>
+      </g>`);
+    }
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 48" width="88" height="48"><defs>
+      <linearGradient id="light" x2=".25" y2="1">
+        <stop stop-color="${edge}" stop-opacity=".8"/><stop offset=".58" stop-color="${edge}" stop-opacity=".05"/>
+        <stop offset="1" stop-color="${rim}" stop-opacity=".4"/>
+      </linearGradient></defs>${cells.join('')}</svg>`;
+    return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
+  }
+  for(let group=0;group<5;group++){
+    const layer=document.createElement('i');
+    layer.setAttribute('aria-hidden','true');
+    layer.dataset.word=label;
+    if(group===4)layer.className='scale-glint';
+    else{
+      layer.style.setProperty('--scales',texture(group,false));
+      layer.style.setProperty('--neon-scales',texture(group,true));
+      layer.style.setProperty('--stagger',group*93+'ms');
+    }
+    word.append(layer);
+  }
+  let delay;
+  function start(wait){
+    clearTimeout(delay);
+    word.classList.remove('scaled');
+    if(!motionPreference.matches)delay=setTimeout(()=>word.classList.add('scaled'),wait);
+  }
+  const visible=()=>word.getBoundingClientRect().bottom>0 && word.getBoundingClientRect().top<innerHeight;
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{
+      if(entry.isIntersecting && !word.classList.contains('scaled'))start(2400);
+      else if(!entry.isIntersecting)clearTimeout(delay);
+    },{threshold:.5}).observe(word);
+  }else start(2400);
+  word.addEventListener('pointerenter',event=>{
+    if(event.pointerType==='mouse' && word.classList.contains('scaled'))start(100);
+  });
+  word.addEventListener('click',()=>start(100));
+  for(const button of [mode,$('.machine')]){
+    button.addEventListener('click',()=>{if(visible())start(600)});
+  }
+  motionPreference.addEventListener('change',()=>start(2400));
+})();
+
+// Keep the biography visible while Charles's video is loading or unavailable.
+(() => {
+  const clip=$('#charles video');
+  function playback(){
+    if(!clip.currentSrc || clip.readyState < 2)return;
+    clip.hidden=false;
+    if(motionPreference.matches)clip.pause();
+    else clip.play().catch(()=>{});
+  }
+  clip.addEventListener('loadeddata',playback);
+  clip.addEventListener('error',()=>{clip.hidden=true});
+  motionPreference.addEventListener('change',playback);
+  playback();
+
+  const mascot=$('#scales-portrait'), control=$('.spec-control');
+  function dress(on){
+    mascot.setAttribute('aria-pressed',String(on));
+    control.textContent=on?'Take off sunglasses':'Give him sunglasses';
+  }
+  const sync=()=>dress(document.documentElement.classList.contains('zone'));
+  sync();
+  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  mascot.onclick=control.onclick=()=>dress(mascot.getAttribute('aria-pressed')!=='true');
+})();

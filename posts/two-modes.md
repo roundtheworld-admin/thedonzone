@@ -13,7 +13,7 @@ It made me laugh. It also made you do a lot of work to find out what I actually 
 
 I kept thinking about sleeper cars. From the pavement they look like something you would take to the shops. Then the lights change.
 
-I wanted the résumé to be easy to read the first time you land here. I also wanted to keep the bit of me that enjoys making an ordinary button light up like an arcade floor. Try hovering over Don Zone at the top of the page, then switch it on.
+I wanted the résumé to be easy to read the first time you land here. I also wanted to keep the bit of me that enjoys making an ordinary button light up like an arcade floor. Try hovering over Dón Zone at the top of the page, then switch it on.
 
 The computer on the homepage is a pair of AI-generated product shots. The second uses the first as a reference, so the keyboard, the mouse and that little command prompt stay in place when the lighting changes.
 

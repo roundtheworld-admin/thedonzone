@@ -33,10 +33,10 @@ plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))pick(e)};
 }
 if($('#roast')){
 const roasts=[
- 'Donal’s out of office says “limited access to email.” Apparently it said nothing about the support queue.',
- 'Somewhere on the Irish coast, a perfectly good pint is waiting for Donal to finish checking a renewal draft.',
- 'PostHog just recorded a rare event. Donal visited the inbox from a beach and still hasn’t visited the water.',
- 'The handoff doc was excellent, Donal. Now give the rest of us a chance to use it.',
+ 'Dónal’s out of office says “limited access to email.” Apparently it said nothing about the support queue.',
+ 'Somewhere on the Irish coast, a perfectly good pint is waiting for Dónal to finish checking a renewal draft.',
+ 'PostHog just recorded a rare event. Dónal visited the inbox from a beach and still hasn’t visited the water.',
+ 'The handoff doc was excellent, Dónal. Now give the rest of us a chance to use it.',
  'Your ticket has been reassigned to someone who isn’t wearing flip-flops. Enjoy the holiday.'
 ];
 let roast=0;put('#roast',roasts[0]);$('#again').onclick=()=>{

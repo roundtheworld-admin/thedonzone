@@ -30,7 +30,7 @@ const links=all('a[href]').filter(a=>!a.getAttribute('href').startsWith('#')&&a.
 function applyMode(enabled){
   document.documentElement.classList.toggle('zone',enabled);
   mode.setAttribute('aria-checked',enabled);
-  $('.machine')?.setAttribute('aria-label',enabled?'Switch to classic mode':'Switch to Don Zone mode');
+  $('.machine')?.setAttribute('aria-label',enabled?'Switch to classic mode':'Switch to Dón Zone mode');
   $('meta[name=theme-color]').content=enabled?'#000000':'#ffffff';
   links.forEach(a=>{
     const url=new URL(a.href);
@@ -94,13 +94,15 @@ function playOnce(el,className){
   el.classList.add(className);
 }
 function installDisplay(container,beach=false){
-  const uid=beach?'holiday':'desk';
+  const uid=beach?'holiday':container.classList.contains('cover')?'coverDesk':'desk';
   const mount=document.createElement('span');
   mount.className='display-fx '+(beach?'holiday':'desk');
   mount.setAttribute('aria-hidden','true');
   const glass='M125 301 Q128 207 156 132 Q166 106 193 100 Q264 81 368 85 Q424 83 416 131 L392 307 Q388 342 356 342 Q250 348 155 335 Q125 332 125 301Z';
-  const eye='<path d="M-9 -16H9V16H-9Z"/>';
-  const shades='<path d="M-86 -19H86V-9H77V8H69V18H29V10H20V-2H12V-9H-12V-2H-20V10H-29V18H-69V8H-77V-9H-86Z"/><path fill="#0c1434" d="M-68 -10H-27V2H-35V10H-61V2H-68ZM27 -10H68V2H61V10H35V2H27Z"/><path fill="#faffff" d="M-56 -8h7v6h-7zm-6 6h7v6h-7zm105-6h7v6h-7zm-6 6h7v6h-7z"/>';
+  const dragon=$('.brand .dragon').innerHTML;
+  const shades='<path fill="#0a1028" d="M4 12h24v2h-1v3h-1v1h-8v-1h-1v-3h-2v3h-1v1H6v-1H5v-3H4Z"/>'+
+    '<path fill="currentColor" d="M4 12h24v1H4zm1 2h1v3H5zm21 0h1v3h-1zM6 17h8v1H6zm12 0h8v1h-8z"/>'+
+    '<path fill="#fff" d="M9 13h2v1H9zm-1 1h1v1H8zm-1 1h1v1H7zm14-2h2v1h-2zm-1 1h1v1h-1zm-1 1h1v1h-1z"/>';
   const transform=beach?'translate(367 188) scale(.68) translate(-258 -215)':'';
   mount.innerHTML='<svg viewBox="'+(beach?'0 0 768 512':'0 0 627 627')+'" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" fill="none">'+
     '<defs><clipPath id="'+uid+'Glass"><path d="'+glass+'"/></clipPath>'+
@@ -108,18 +110,15 @@ function installDisplay(container,beach=false){
     '<linearGradient id="'+uid+'Beam" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity="0"/><stop offset=".92" stop-color="currentColor" stop-opacity=".14"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>'+
     '<pattern id="'+uid+'Lattice" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 1h3" stroke="#000" stroke-opacity=".15" stroke-width=".8"/></pattern></defs>'+
     '<g transform="'+transform+'"><g clip-path="url(#'+uid+'Glass)">'+
-    '<ellipse class="cursorShade" cx="283" cy="252" rx="48" ry="18" fill="url(#'+uid+'Shade)"/>'+
-    '<g class="expression"><ellipse cx="258" cy="216" rx="123" ry="112" fill="url(#'+uid+'Shade)"/>'+
-    '<g transform="translate(260 214) skewX(-7)"><g class="pixelFace" fill="currentColor">'+
-    '<g class="look"><g class="gaze"><g transform="translate(-42 -19)">'+eye+'</g><g transform="translate(42 -19)">'+eye+'</g></g></g>'+
-    '<g class="specs" transform="translate(0 -18)">'+shades+'</g>'+
-    '<path d="M-40 15h11v10h10v8h38v-8h10V15h11v16H29v9H19v5h-38v-5h-10v-9h-11Z"/>'+
-    '</g></g><ellipse cx="258" cy="216" rx="106" ry="86" fill="url(#'+uid+'Lattice)"/></g>'+
+    '<ellipse cx="258" cy="216" rx="153" ry="125" fill="url(#'+uid+'Shade)"/>'+
+    '<g transform="translate(266 216) skewX(-7) scale(5.25) translate(-16 -14)">'+
+    '<g class="crt-dragon">'+dragon+'<g class="dragon-shades">'+shades+'</g></g></g>'+
+    '<ellipse cx="258" cy="216" rx="126" ry="108" fill="url(#'+uid+'Lattice)"/>'+
     '<g class="sweep"><rect x="110" y="20" width="320" height="62" fill="url(#'+uid+'Beam)"/><path d="M110 80Q260 74 430 80" stroke="currentColor" stroke-opacity=".3" stroke-width="1.5"/></g>'+
     '</g></g></svg>';
   container.append(mount);
   const trigger=container.closest('a')||container;
-  const face=mount.querySelector('.gaze');
+  const face=mount.querySelector('.dragon-gaze');
   let idle,raf;
   const stop=()=>{
     clearTimeout(idle);
@@ -153,8 +152,8 @@ function installDisplay(container,beach=false){
       cancelAnimationFrame(raf);
       raf=requestAnimationFrame(()=>{
         const box=container.getBoundingClientRect();
-        const x=((event.clientX-box.left)/box.width-.42)*23;
-        const y=((event.clientY-box.top)/box.height-.33)*12;
+        const x=((event.clientX-box.left)/box.width-.42)*1.45;
+        const y=((event.clientY-box.top)/box.height-.33)*1.1;
         face.style.transform='translate('+x+'px,'+y+'px)';
       });
     });
@@ -165,6 +164,10 @@ function installDisplay(container,beach=false){
   });
 }
 if($('.machine'))installDisplay($('.machine'));
+all('.cover img[src$="neon.jpg"]').forEach(img=>{
+  img.parentElement.classList.add('crt-cover');
+  installDisplay(img.parentElement);
+});
 all('.cover img[src$="vacation.jpg"]').forEach(img=>{
   const container=img.parentElement;
   container.classList.add('vacation-photo');

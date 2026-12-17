@@ -1,4 +1,4 @@
-# Writing for The Don Zone
+# Writing for The Dón Zone
 
 The résumé lives at the root. The blog lives at /blog/. Every post gets its own page, share preview and place in the index. The newest dated post takes the lead spot. Existing undated pieces keep their original order.
 
@@ -8,7 +8,7 @@ The résumé lives at the root. The blog lives at /blog/. Every post gets its ow
 2. Set the title, category, one-sentence summary and actual date in YYYY-MM-DD format. The date is optional. Keep the metadata together, then leave a blank line before the article. Replace the sample content.
 3. To add a cover, put a landscape image in `blog/images/` and add the two lines below to the metadata. A 3:2 crop with the subject near the center works well. Omit both lines to use the default graphic.
 4. Remove `Draft: true` when ready for a generated page. Run `node build-blog.mjs` from the repository root. Node 18 or newer works without installing packages.
-5. Open `blog/index.html` locally. Check the article at phone width and toggle Don Zone. Include the source, images, updated index and generated pages in the same GitHub change. Renaming or deleting a post also requires removing its previous generated directory.
+5. Open `blog/index.html` locally. Check the article at phone width and toggle Dón Zone. Include the source, images, updated index and generated pages in the same GitHub change. Renaming or deleting a post also requires removing its previous generated directory.
 
 ```
 Cover: images/my-short-title.jpg
@@ -32,4 +32,4 @@ The template file is ignored by the builder. The draft flag skips page generatio
 
 ## Reusable request for Muse
 
-“Turn these notes into a Don Zone post using posts/_template.md and MUSE.md. Keep my voice, open with a concrete moment and explain how it worked. Use only the details I supplied. Put any new images in blog/images, set the date, run node build-blog.mjs, and include the Markdown and generated pages in the same proposed GitHub change. Leave the résumé and shared styling alone.”
+“Turn these notes into a Dón Zone post using posts/_template.md and MUSE.md. Keep my voice, open with a concrete moment and explain how it worked. Use only the details I supplied. Put any new images in blog/images, set the date, run node build-blog.mjs, and include the Markdown and generated pages in the same proposed GitHub change. Leave the résumé and shared styling alone.”
