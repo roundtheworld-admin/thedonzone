@@ -989,3 +989,41 @@ body:has(#recap-modal[open]){overflow:hidden}
 @media(min-width:761px) and (max-width:1024px){
  .postrow .cover:has(img.cast-art){aspect-ratio:5/3}
 }
+
+/* Company links in the résumé and the monochrome logo row */
+.prevlist a{display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);place-items:center;width:100%;height:100%;border-radius:6px}
+.prevlist a:is(:hover,:focus-visible) img{opacity:.7}
+.employer{--badge:46px;--gap:14px;align-self:start;min-width:0;position:relative;padding-inline-start:calc(var(--badge) + var(--gap))}
+.job .employer h3{margin:0 0 4px;line-height:1.17}
+.employer a{display:inline-flex;align-items:center;gap:.28em;letter-spacing:-.034em}
+.employer img{position:absolute;inset:0 auto auto 0;width:var(--badge);height:var(--badge);object-fit:contain;padding:6px;box-sizing:border-box;border-radius:23%;background:#fff;box-shadow:0 0 0 1px #111a3210,0 2px 4px #111a3206}
+.employer .mark-accenture{padding:9px}
+.employer :is(.mark-segment,.mark-monte-carlo,.mark-sky){padding:0}
+.employer .mark-clevertap{padding:5px}
+.employer svg{flex:none;width:.56em;height:.56em;color:var(--muted);stroke:currentColor;stroke-width:1.8;fill:none}
+.employer a:is(:hover,:focus-visible),.employer a:is(:hover,:focus-visible) svg{color:var(--blue)}
+.employer a:is(:hover,:focus-visible) img{outline:1px solid var(--blue)}
+@media screen and (max-width:1150px){
+ .employer{--badge:40px;--gap:12px}
+ .job .employer h3{font-size:clamp(1.15rem,2.25vw,1.5rem)}
+}
+@media screen and (min-width:761px) and (max-width:1024px){
+ .career .job{grid-template-columns:37% minmax(0,1fr)}
+ .zone .job .employer h3{font-size:1.1rem}
+ .job>.employer>span{font-size:.86rem}
+}
+@media screen and (max-width:760px){
+ .job .employer h3{font-size:1.35rem}
+ .employer{--badge:44px;--gap:12px}
+}
+@media screen and (max-width:380px){
+ .job .employer h3{font-size:1.17rem}
+}
+@media print{
+ .employer{--badge:13pt;--gap:4pt}
+ .employer a{display:inline;letter-spacing:-.03em}
+ .employer svg{display:none}
+ .employer img[class]{padding:0;box-shadow:none}
+ .job .employer h3{margin:0}
+ .job>.employer>span{font-size:9pt}
+}
