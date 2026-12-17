@@ -38,14 +38,16 @@ const page=(prefix,title,desc,body,post=false)=>{
   const item=post?entries.find(p=>p.title===title):entries[0];
   const url='https://thedonzone.com/blog/'+(post?item.slug+'/':'');
   const image=item.cover&&!['branching','peaks'].includes(item.cover)?new URL(item.cover,'https://thedonzone.com/blog/').href:'https://thedonzone.com/cobalt.jpg';
-  const social='<link rel="canonical" href="'+url+'"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:type" content="'+(post?'article':'website')+'"><meta property="og:image" content="'+esc(image)+'"><meta name="twitter:card" content="summary_large_image">';
-  return head.replace('</head>',social+'\n</head>')+'<main id="content">'+body+'</main>\n<footer><div class="wrap"><a href="'+prefix+'index.html">Dónal Woods</a><a href="'+(post?'../index.html':'#content')+'">'+(post?'All posts':'Back to top')+'</a></div></footer>\n<script src="'+prefix+'shared.js?v=scales1"></script>\n'+(post?'<script src="../../year.js"></script><script src="../demos.js?v=scales1"></script>':'')+'</body></html>\n';
+  const shareImage=image.endsWith('.svg') && existsSync('blog/'+item.cover.replace(/\.svg$/,'.png'))?image.replace(/\.svg$/,'.png'):image;
+  const social='<link rel="canonical" href="'+url+'"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'"><meta property="og:type" content="'+(post?'article':'website')+'"><meta property="og:image" content="'+esc(shareImage)+'"><meta name="twitter:card" content="summary_large_image">';
+  return head.replace('</head>',social+'\n</head>')+'<main id="content">'+body+'</main>\n<footer><div class="wrap"><a href="'+prefix+'index.html">Dónal Woods</a><a href="'+(post?'../index.html':'#content')+'">'+(post?'All posts':'Back to top')+'</a></div></footer>\n<script src="'+prefix+'shared.js?v=duo1"></script>\n'+(post?'<script src="../../year.js"></script><script src="../demos.js?v=scales1"></script>':'')+'</body></html>\n';
 };
 const mascot=home.match(/<svg [^>]*class="dragon".*?<\/svg>/)?.[0] || '<img alt="" src="../mark.svg">';
 function cover(p,dir=''){
   if(['branching','peaks'].includes(p.cover))return '<span class="graphic '+p.cover+'" aria-hidden="true"></span>';
   if(!p.cover)return '<span class="placeholder-art" aria-hidden="true">'+mascot+'</span>';
-  return '<img src="'+dir+esc(p.cover)+'" alt="'+esc(p.alt||'')+'">';
+  const art=/^images\/(newsroom|studio|beach)\.svg$/.test(p.cover);
+  return '<img '+(art?'class="cast-art" ':'')+'src="'+dir+esc(p.cover)+'" alt="'+esc(p.alt||'')+'">';
 }
 const meta=p=>'<span class="byline"><b>'+esc(p.category)+'</b>'+(p.date?' · <time datetime="'+p.date+'">'+new Date(p.date+'T12:00:00Z').toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})+'</time>':'')+' · '+p.minutes+' min read</span>';
 const link=p=>p.slug+'/index.html';

@@ -937,23 +937,13 @@ body:has(#recap-modal[open]){overflow:hidden}
 #crew h2+p{font-size:1.04rem;line-height:1.48;margin:12px 0 0;color:var(--secondary)}
 .spec-control{font-size:.98rem;color:var(--blue);font-weight:520;margin-top:9px;padding-block:3px}
 .spec-control:hover{text-decoration:underline;text-underline-offset:3px}
-.zone #scales{--sky-top:#140a45;--sky-mid:#7d2ad1;--sky-low:#ff65c2;--heart:#64ffea}
-.zone #crew .portrait{border-radius:8px;outline:1px solid #486174}
-#scales-portrait .dragon{filter:none}
+#scales-portrait{position:relative;background:#fff}
+#scales-portrait video{display:block;width:100%;height:100%;object-fit:cover}
+#scales-portrait .dragon-shades{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:#ff69ba}
 #scales-portrait[aria-pressed=true] .dragon-shades{opacity:1}
-#scales-portrait[aria-pressed=true] .dragon-eyes{opacity:0}
+.zone #crew .portrait{border-radius:10px;outline:1px solid #486174}
 @media screen and (prefers-reduced-motion:no-preference){
- #scales .mascot-head{animation:dragon-breathe 3.2s steps(2) infinite alternate}
- #scales .left-wing{transform-origin:24px 39px;animation:dragon-wings 2.1s steps(4) infinite alternate}
- #scales .star-field{animation:dragon-stars 1.65s steps(4) infinite alternate}
- #scales .dragon-eyes{animation:dragon-blink 5s infinite}
- #scales .mascot-heart{transform-origin:36px 54px;animation:dragon-heart 2.25s steps(2) infinite}
- #scales-portrait[aria-pressed=true] .dragon-shades{animation:dragon-specs .55s ease-out}
- #scales-portrait:hover .left-wing{animation-duration:.56s}
- @keyframes dragon-breathe{to{transform:translateY(1.6px)}}
- @keyframes dragon-wings{from{transform:rotate(-5deg)}to{transform:rotate(8deg)}}
- @keyframes dragon-stars{from{opacity:.35}to{opacity:1}}
- @keyframes dragon-heart{0%,28%,100%{transform:scale(1)}10%,20%{transform:scale(1.2)}15%{transform:scale(1.06)}}
+ #scales-portrait[aria-pressed=true] .dragon-shades{animation:dragon-specs .38s ease-out}
 }
 @media(max-width:1020px) and (min-width:701px){
  #crew .teammate{flex-direction:column;align-items:flex-start;justify-content:center}
@@ -973,3 +963,29 @@ body:has(#recap-modal[open]){overflow:hidden}
  #crew h2+p{font-size:.95rem}
 }
 @media print{#crew{display:none}}
+
+/* Keep both characters in frame on article pages and in the journal grid. */
+.cover:has(img.cast-art){background:#201c33}
+.cover img.cast-art{object-position:50% 50%}
+.post>.cover:has(img.cast-art){aspect-ratio:5/3}
+.featured:has(img.cast-art){grid-template-columns:55% 1fr}
+@media(min-width:1081px){
+ .featured:has(img.cast-art) .featureCopy{padding:clamp(22px,2.2vw,34px)}
+ .featured:has(img.cast-art) .featureCopy h2{font-size:clamp(1.9rem,2.6vw,2.35rem);margin:13px 0}
+ .featured:has(img.cast-art) .featureCopy p{font-size:1.02rem;line-height:1.45;margin-bottom:16px}
+ .featured:has(img.cast-art) .featureCopy .byline{font-size:.84rem}
+ .featured:has(img.cast-art) .cover{min-height:0;min-height:clamp(315px,28.4vw,370px)}
+ .featured:has(img.cast-art){background:var(--soft)}
+}
+@media(min-width:761px) and (max-width:1080px){
+ .featured:has(img.cast-art){display:block}
+ .featured .cover:has(img.cast-art){aspect-ratio:5/3;min-height:0}
+}
+@media(max-width:760px){
+ .featured .cover:has(img.cast-art){aspect-ratio:5/3}
+ .postrow:has(img.cast-art){display:block}
+ .postrow .cover:has(img.cast-art){aspect-ratio:5/3;margin-bottom:17px}
+}
+@media(min-width:761px) and (max-width:1024px){
+ .postrow .cover:has(img.cast-art){aspect-ratio:5/3}
+}

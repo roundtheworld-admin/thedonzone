@@ -3,6 +3,8 @@ Category: AI experiments
 Summary: Every weekday at half six, a voice in the bedroom tells me the shape of the day. The rules about what it leaves out are the whole product.
 Date: 2026-12-14
 Order: 5
+Cover: images/studio.svg
+Alt: Charles and Scales chat into microphones from red armchairs in the podcast studio.
 
 Every weekday at half six, a voice starts talking in our bedroom.
 

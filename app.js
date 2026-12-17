@@ -403,17 +403,19 @@ $('#print').onclick=()=>window.print();
 
 // Keep the biography visible while Charles's video is loading or unavailable.
 (() => {
-  const clip=$('#charles video');
-  function playback(){
-    if(!clip.currentSrc || clip.readyState < 2)return;
-    clip.hidden=false;
-    if(motionPreference.matches)clip.pause();
-    else clip.play().catch(()=>{});
+  for(const clip of all('#crew video')){
+    const playback=()=>{
+      if(motionPreference.matches || document.hidden)clip.pause();
+      else clip.play().catch(()=>{});
+    };
+    const show=()=>{clip.hidden=false;playback()};
+    clip.addEventListener('loadeddata',show);
+    clip.addEventListener('error',()=>{if(!clip.poster)clip.hidden=true});
+    motionPreference.addEventListener('change',playback);
+    document.addEventListener('visibilitychange',playback);
+    if(clip.readyState>=2)show();
+    else if(motionPreference.matches)clip.pause();
   }
-  clip.addEventListener('loadeddata',playback);
-  clip.addEventListener('error',()=>{clip.hidden=true});
-  motionPreference.addEventListener('change',playback);
-  playback();
 
   const mascot=$('#scales-portrait'), control=$('.spec-control');
   function dress(on){

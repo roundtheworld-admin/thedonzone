@@ -3,6 +3,8 @@ Category: AI experiments
 Summary: I wanted a keepsake from the first month of my child’s life. So I put Muse, Gemini and Claude to work on the San Francisco Donicle, our family newspaper in English and Turkish.
 Date: 2026-12-14
 Order: 6
+Cover: images/newsroom.svg
+Alt: Charles types the Donicle while Scales takes a picture with a press camera.
 
 ![The San Francisco Donicle masthead](donicle-masthead.png)
 

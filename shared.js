@@ -100,7 +100,9 @@ function installDisplay(container,beach=false){
   mount.setAttribute('aria-hidden','true');
   const glass='M125 301 Q128 207 156 132 Q166 106 193 100 Q264 81 368 85 Q424 83 416 131 L392 307 Q388 342 356 342 Q250 348 155 335 Q125 332 125 301Z';
   const dragon=$('.brand .dragon').innerHTML;
-  const shades='<path fill="#0a1028" d="M4 12h24v2h-1v3h-1v1h-8v-1h-1v-3h-2v3h-1v1H6v-1H5v-3H4Z"/>'+
+  const shades=$('.brand .dragon[data-sprite]')
+    ? "<g transform=\"translate(16 26) scale(.57)\"><path fill=\"#171321\" d=\"M-23-19h35v2H5v7H3v2H-5v-2h-2v-5h-4v5h-2v1h-7v-2h-2v-6h-1Z\"/><path fill=\"#fc91ce\" d=\"M-22 -19h31v1h-31z\"/><path fill=\"#a9f9ff\" d=\"M-18 -16h3v1h-3z\"/><path fill=\"#a9f9ff\" d=\"M-19 -15h2v1h-2z\"/><path fill=\"#a9f9ff\" d=\"M-3 -16h4v1h-4z\"/><path fill=\"#a9f9ff\" d=\"M-4 -15h3v1h-3z\"/></g>"
+    : '<path fill="#0a1028" d="M4 12h24v2h-1v3h-1v1h-8v-1h-1v-3h-2v3h-1v1H6v-1H5v-3H4Z"/>'+
     '<path fill="currentColor" d="M4 12h24v1H4zm1 2h1v3H5zm21 0h1v3h-1zM6 17h8v1H6zm12 0h8v1h-8z"/>'+
     '<path fill="#fff" d="M9 13h2v1H9zm-1 1h1v1H8zm-1 1h1v1H7zm14-2h2v1h-2zm-1 1h1v1h-1zm-1 1h1v1h-1z"/>';
   const transform=beach?'translate(367 188) scale(.68) translate(-258 -215)':'';

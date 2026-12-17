@@ -1,9 +1,9 @@
 Title: I built a bot to keep us on vacation
 Category: AI experiments
 Summary: What happens when you open the support queue from a beach? A small piece of software takes it personally.
-Cover: vacation.jpg
-Alt: A blue desktop computer on the beach with a coconut and a tiny umbrella
 Order: 4
+Cover: images/beach.svg
+Alt: Charles takes the laptop away while Scales relaxes on a beach lounger.
 
 There is a particular lie I tell myself on the first morning of a holiday: I'll just check that one ticket.
 
