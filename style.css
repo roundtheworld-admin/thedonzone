@@ -37,6 +37,7 @@ h1 span{display:inline-block;color:var(--blue);background:linear-gradient(112deg
 .name-say-icon{flex:none;opacity:.6}
 .name-say:hover .name-say-icon{opacity:1}
 .name-phonetic{color:var(--muted);font-size:.82em;white-space:nowrap}
+.graphic>img{width:100%;height:100%;object-fit:cover;display:block}
 .proof{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--soft);border-radius:18px;padding:16px 20px;margin-top:30px;font-weight:650;letter-spacing:-.018em;font-size:1.02rem}
 .proof i{font-style:normal;color:var(--muted)}
 .previously{padding-block:0 clamp(48px,5vw,72px);text-align:center}
