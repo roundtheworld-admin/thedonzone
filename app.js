@@ -457,3 +457,59 @@ $('#print').onclick=()=>window.print();
   motionPreference.addEventListener('change',syncFlight);
   syncFlight();
 })();
+
+// The front desk prepares a mailto link locally. The visitor sends the email.
+(()=>{
+  const section=document.querySelector('#contact');
+  if(!section)return;
+  const find=selector=>section.querySelector(selector);
+  const desk=find('.contact-desk'), note=find('textarea'), draft=find('.desk-actions a');
+  const address=find('.contact-address a'), copyAddress=find('.contact-address button');
+  const copyNote=find('.copy-note'), hint=find('#desk-hint');
+  const name=find('.desk-reply strong'), prompt=find('.desk-reply p');
+  const greeting=prompt.textContent, guidance=hint.textContent;
+  const topics=section.querySelectorAll('.desk-topics button');
+  let active, starter='', instructions=guidance;
+  function refresh(){
+    const subject=active?.dataset.subject || 'Hello from the Dón Zone';
+    const body=note.value.trim().replace(/\r?\n/g,'\r\n');
+    draft.href=address.href+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    copyNote.disabled=!body;
+    instructions=draft.href.length>1900?'This note is long. Copy it first in case your email app cuts it short.':guidance;
+    clearTimeout(hint.resetTimer);
+    if(hint.textContent!==instructions)hint.textContent=instructions;
+  }
+  topics.forEach(topic=>topic.addEventListener('click',()=>{
+    active=active===topic?null:topic;
+    topics.forEach(item=>item.setAttribute('aria-pressed',String(item===active)));
+    desk.classList.toggle('with-scales',!!active);
+    name.textContent=active?'Scales':'Charles';
+    prompt.textContent=active?.dataset.prompt || greeting;
+    // Only replace our own untouched starter. Keep every edit the visitor made.
+    if(!note.value || note.value===starter){
+      starter=active?'Hi Dónal,\n\n'+active.dataset.start:'';
+      note.value=starter;
+      note.setSelectionRange(starter.length,starter.length);
+    }
+    refresh();
+    playOnce(section,'mail-pop');
+  }));
+  async function copy(source,feedback,success,reset){
+    clearTimeout(feedback.resetTimer);
+    try{
+      await navigator.clipboard.writeText(source.value ?? source.textContent);
+      feedback.textContent=success;
+    }catch{
+      if(source===note){note.focus();note.select()}
+      else{const selection=window.getSelection();selection.selectAllChildren(source)}
+      feedback.textContent='Selected. Use Copy.';
+    }
+    feedback.resetTimer=setTimeout(()=>feedback.textContent=reset,2600);
+  }
+  copyAddress.onclick=()=>copy(address,find('.contact-address span'),'Address copied','');
+  copyNote.onclick=()=>copy(note,hint,'Note copied',instructions);
+  note.addEventListener('input',refresh);
+  copyAddress.hidden=false;
+  desk.hidden=false;
+  refresh();
+})();

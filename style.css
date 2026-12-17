@@ -1120,3 +1120,105 @@ body:has(#recap-modal[open]){overflow:hidden}
   #relocation figcaption{position:static;clip-path:none;width:auto;height:auto;white-space:normal;font:italic 9.5pt/1.2 Arial;padding:4pt 0;border-top:1px solid var(--line)}
   #relocation+.job{border-top:1px solid var(--line)}
 }
+
+/* Contact the Dón Zone */
+.contact-layout{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:7%;padding-block:clamp(58px,6vw,96px)}
+.contact-intro .lead{max-width:19em;color:var(--secondary);font-size:clamp(1.2rem,1.6vw,1.42rem)}
+.desk-mailbox{display:block;width:114px;height:auto;margin:0 0 20px -4px}
+.contact-address{position:relative;display:flex;align-items:center;gap:3px;color:var(--blue);margin-top:17px;font-size:1.12rem;letter-spacing:-.022em;font-weight:520}
+.contact-address a:hover,.copy-note:enabled:hover{text-decoration:underline;text-underline-offset:4px}
+.contact-address button{display:grid;place-items:center;border-radius:50%;width:40px;height:40px}
+.contact-address button:hover{background:var(--pale)}
+.contact-address span{position:absolute;top:100%;font-size:.88rem}
+.contact-desk{min-width:0;background:var(--paper);border-radius:var(--corner);border:1px solid var(--line);padding:clamp(22px,2.5vw,36px);box-shadow:0 12px 36px #14224c08}
+.desk-reply{display:flex;gap:13px;align-items:flex-start}
+.desk-face{background:#ffefd6;border-radius:50%;width:50px;height:50px;display:grid;place-items:center;flex:none}
+.desk-face svg{width:88%;height:auto}
+.desk-scales,.desk-specs,.with-scales .desk-charles{display:none}
+.with-scales .desk-face{background:#d7fae8}
+.with-scales .desk-scales,.zone .desk-specs{display:block}
+.zone .desk-scales .dragon-eyes{display:none}
+.desk-reply strong{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px 4px;color:var(--secondary)}
+.desk-reply p{padding:11px 16px;background:var(--soft);border-radius:5px 19px 19px;line-height:1.4;font-size:1.06rem;letter-spacing:-.018em}
+.desk-topics{display:flex;justify-content:flex-end;gap:7px;flex-wrap:wrap;margin:20px 0 24px}
+.desk-topics button{color:var(--blue);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--blue) 38%,transparent);border-radius:22px;min-height:38px;padding:7px 14px;font-size:.95rem;font-weight:500}
+.desk-topics button:hover{background:var(--pale)}
+.desk-topics button[aria-pressed=true]{background:var(--action);color:var(--on)}
+.desk-compose{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--paper)}
+.desk-compose:focus-within{border-color:var(--blue);box-shadow:0 0 0 2px var(--pale)}
+.desk-compose textarea{margin:0;border:none;padding:15px 16px 6px;font:400 1.02rem/1.4 var(--font);letter-spacing:-.01em;min-height:105px;max-height:38vh;color:var(--ink);resize:vertical}
+.desk-compose textarea:focus{outline:none}
+.desk-compose textarea::placeholder{color:var(--muted)}
+.desk-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 12px 16px}
+.desk-actions .primary{padding:10px 16px;min-height:42px;gap:8px;font-size:.96rem}
+.copy-note{color:var(--blue);font-size:.92rem;min-height:38px}
+.copy-note:disabled{cursor:default;color:var(--muted)}
+#desk-hint{font-size:.88rem;line-height:1.45;color:var(--muted);margin:12px 2px 0}
+.zone .contact-desk{border-color:#27605b;background:#090e1c;box-shadow:0 0 26px #24eebb10}
+.zone .desk-reply p{background:#141f36}
+.zone :is(.desk-topics button,.desk-compose,.desk-reply p){border-radius:5px}
+.zone .desk-face{background:#30254d;box-shadow:0 0 0 1px #ff75de}
+.zone .with-scales .desk-face{background:#123337;box-shadow:0 0 0 1px #44ffb7}
+.zone .desk-mailbox{filter:drop-shadow(0 0 9px #44ffd04d)}
+@media(prefers-reduced-motion:no-preference){
+  .mail-pop .desk-heart{animation:note-heart .69s ease-out}
+  .mail-pop .desk-letter{animation:note-letter .48s ease-out}
+  .mail-pop .desk-face svg{animation:note-nod .36s ease-out}
+  @keyframes note-heart{40%{transform:translateY(-7px)}}
+  @keyframes note-letter{45%{transform:translate(-4px,-3px)}}
+  @keyframes note-nod{50%{transform:rotate(-8deg) translateY(-2px)}}
+}
+@media(max-width:1000px){
+  .contact-layout{grid-template-columns:37% minmax(0,1fr);gap:4%}
+  .zone .contact-address{font-size:.96rem}
+}
+@media(max-width:850px){
+  .contact-layout{display:block;max-width:610px}
+  .contact-desk{margin-top:34px}
+  .desk-mailbox{float:right;margin:0 0 4px 14px;width:90px}
+  .contact-address{margin-top:10px}
+}
+@media(max-width:650px){
+  .topbar:has(.contact-link) .brand{font-size:0;gap:0}
+  .topbar:has(.contact-link){grid-template-columns:auto 1fr auto;gap:12px}
+}
+@media(max-width:520px){
+  .contact-layout{width:92%;padding-block:40px}
+  .contact-intro{padding-inline:7px}
+  .contact-intro .lead{font-size:1.07rem;max-width:22em}
+  .desk-mailbox{width:66px;margin:0 0 0 8px}
+  .contact-desk{padding:17px;border-radius:20px}
+  .zone .contact-desk{border-radius:6px}
+  .desk-face{width:39px;height:39px}
+  .desk-reply{gap:9px}
+  .desk-reply p{font-size:1rem;padding:10px 12px}
+  .desk-topics{margin:16px 0;gap:7px;display:grid;grid-template-columns:1fr 1fr}
+  .desk-topics button{font-size:.9rem;padding-inline:4px}
+  .desk-actions{padding:8px;gap:6px}
+  .desk-actions .primary{font-size:.88rem;padding:8px 12px;gap:4px}
+  .copy-note{font-size:.85rem;padding-inline:3px}
+  #desk-hint{font-size:.82rem}
+  .topbar:has(.contact-link) #nav{gap:12px;font-size:.88rem}
+}
+@media(max-width:415px){
+  .topbar:has(.contact-link){gap:9px}
+  .topbar:has(.contact-link) #mode{padding-inline:4px}
+  .topbar:has(.contact-link) #nav{gap:10px}
+  .zone .desk-actions .primary{font-size:.81rem;padding-inline:8px}
+  .zone .copy-note{font-size:.79rem}
+}
+@media(max-width:370px){
+  .topbar:has(.contact-link) #nav{font-size:.8rem;gap:8px}
+  .topbar:has(.contact-link) #mode{gap:4px;padding-inline:0;font-size:.73rem}
+  .zone .contact-address{font-size:.86rem}
+  .zone .desk-topics button{font-size:.8rem}
+  .zone .desk-actions .primary{font-size:.76rem;padding-inline:6px}
+  .zone .desk-actions .primary svg{display:none}
+  main:has(#contact) + footer .wrap{font-size:.8rem}
+  .desk-actions .primary{font-size:.82rem;padding-inline:8px}
+}
+@media print{#contact{display:none}}
+@media(max-width:760px){
+  main:has(#contact) + footer .wrap{flex-wrap:wrap;gap:18px 8px;padding:24px 0}
+  main:has(#contact) + footer .wrap span:nth-child(2){order:1;flex-basis:100%;text-wrap:pretty}
+}
