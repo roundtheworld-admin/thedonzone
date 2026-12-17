@@ -427,3 +427,33 @@ $('#print').onclick=()=>window.print();
   new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   mascot.onclick=control.onclick=()=>dress(mascot.getAttribute('aria-pressed')!=='true');
 })();
+
+// Keep the crossing in sync, including when the reader pauses or scrolls away.
+(()=>{
+  const card=$('#relocation');
+  if(!card)return;
+  const control=card.querySelector('.flight-control');
+  let paused=false;
+  let visible=!('IntersectionObserver' in window);
+  function syncFlight(){
+    const moving=!motionPreference.matches;
+    control.hidden=!moving;
+    control.setAttribute('aria-label',(paused?'Resume':'Pause')+' Scales and Charles’s crossing');
+    card.classList.toggle('flying',moving);
+    card.classList.toggle('flight-paused',paused);
+    card.classList.toggle('flight-running',moving && visible && !paused);
+  }
+  if(!visible){
+    const observer=new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting;
+      syncFlight();
+    });
+    observer.observe(card);
+  }
+  control.addEventListener('click',()=>{
+    paused=!paused;
+    syncFlight();
+  });
+  motionPreference.addEventListener('change',syncFlight);
+  syncFlight();
+})();
